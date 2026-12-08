@@ -1,3 +1,4 @@
+import { Download } from "lucide-react";
 import { site } from "@/config/site";
 import { CtaLink } from "./CtaLink";
 import { WaveBands } from "./WaveBands";
@@ -7,11 +8,12 @@ export function FinalCta() {
     <section className="relative isolate overflow-hidden border-t border-border px-5 py-28 text-center md:py-36">
       <WaveBands />
       <h2 className="reveal mx-auto max-w-3xl font-display text-4xl leading-tight font-extrabold tracking-tight text-balance md:text-6xl">
-        Sincronize a sua próxima produção em segundos.
+        Pronto para sincronizar sua próxima produção?
       </h2>
       <div className="reveal mt-9 flex justify-center">
-        <CtaLink href={site.checkoutUrl} size="lg">
-          Começar agora
+        <CtaLink href={site.downloadUrl} size="lg">
+          <Download className="size-4" />
+          Baixar Tuco Sync
         </CtaLink>
       </div>
     </section>
