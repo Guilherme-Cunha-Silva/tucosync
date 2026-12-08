@@ -10,14 +10,14 @@ export function Pricing() {
         <div className="reveal text-center">
           <p className="eyebrow">Preços</p>
           <h2 className="mt-4 font-display text-4xl leading-tight font-bold tracking-tight md:text-5xl">
-            Planos e licenças.
+            Mensal ou anual.
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-lg text-muted-foreground">
             Escolha a opção que acompanha o ritmo da sua produção.
           </p>
         </div>
 
-        <div className="mt-14 grid gap-5 lg:grid-cols-3">
+        <div className="mx-auto mt-14 grid max-w-3xl gap-5 md:grid-cols-2">
           {plans.map((plan) => (
             <article
               key={plan.name}

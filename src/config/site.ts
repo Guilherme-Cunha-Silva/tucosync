@@ -27,35 +27,26 @@ export type Plan = {
   highlighted?: boolean;
 };
 
-/** PLACEHOLDERS: substitua pelos planos, preços e condições reais. */
+/** Dois planos: mensal e anual. PLACEHOLDERS: substitua preços, descrições e itens pelos reais. */
 export const plans: Plan[] = [
   {
-    name: "Plano 1",
+    name: "Mensal",
     price: "R$ —",
-    period: "período a definir",
+    period: "por mês",
     description: "Descrição curta deste plano.",
     features: ["Item incluído no plano", "Item incluído no plano", "Item incluído no plano"],
     cta: "Começar agora",
     checkoutUrl: "#precos",
   },
   {
-    name: "Plano 2",
+    name: "Anual",
     price: "R$ —",
-    period: "período a definir",
+    period: "por ano",
     description: "Descrição curta deste plano.",
     features: ["Item incluído no plano", "Item incluído no plano", "Item incluído no plano"],
     cta: "Começar agora",
     checkoutUrl: "#precos",
     highlighted: true,
-  },
-  {
-    name: "Plano 3",
-    price: "R$ —",
-    period: "período a definir",
-    description: "Descrição curta deste plano.",
-    features: ["Item incluído no plano", "Item incluído no plano", "Item incluído no plano"],
-    cta: "Começar agora",
-    checkoutUrl: "#precos",
   },
 ];
 
