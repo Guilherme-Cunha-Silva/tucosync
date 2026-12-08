@@ -1,6 +1,5 @@
-import { AudioWaveform, MousePointerClick, Play, Video, Workflow } from "lucide-react";
+import { AudioWaveform, MousePointerClick, Video, Workflow } from "lucide-react";
 import { site } from "@/config/site";
-import { WaveBands } from "./WaveBands";
 
 const benefits = [
   {
@@ -125,15 +124,14 @@ export function Demo() {
               className="size-full"
             />
           ) : (
-            <>
-              <WaveBands />
-              <div className="flex size-full flex-col items-center justify-center gap-5 text-center">
-                <span className="inline-flex size-18 items-center justify-center rounded-full border border-input bg-background/60 backdrop-blur-md md:size-20">
-                  <Play className="size-7 translate-x-0.5 fill-foreground text-foreground" />
-                </span>
-                <p className="eyebrow">Vídeo de demonstração em breve</p>
-              </div>
-            </>
+            <img
+              src={site.demoGif.url}
+              alt="Demonstração do Tuco Sync sincronizando quatro câmeras e duas trilhas de áudio na timeline"
+              width={site.demoGif.width}
+              height={site.demoGif.height}
+              loading="lazy"
+              className="size-full object-cover"
+            />
           )}
         </div>
       </div>

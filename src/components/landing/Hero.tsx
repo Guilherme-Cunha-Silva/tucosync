@@ -1,5 +1,5 @@
 import { ArrowDown } from "lucide-react";
-import appAsset from "@/assets/tuco-sync-timeline.webp.asset.json";
+import appAsset from "@/assets/tuco-sync-tela.webp.asset.json";
 import { CtaLink } from "./CtaLink";
 import { WaveBands } from "./WaveBands";
 

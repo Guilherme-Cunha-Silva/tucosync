@@ -3,6 +3,8 @@
  * Troque aqui links de checkout, planos, contato e o vídeo de demonstração.
  */
 
+import demoGifAsset from "@/assets/tuco-sync-demo.gif.asset.json";
+
 export const site = {
   name: "Tuco Sync",
   /** Link usado pelos botões "Começar agora". Troque por um link externo de checkout quando existir. */
@@ -11,8 +13,10 @@ export const site = {
   contactEmail: "contato@tucosync.com",
   termsUrl: "#",
   privacyUrl: "#",
-  /** URL de incorporação (embed) do vídeo de demonstração. Vazio = mostra o espaço reservado. */
+  /** URL de incorporação (embed) de um vídeo de demonstração. Se preenchido, substitui o GIF. */
   demoVideoEmbedUrl: "",
+  /** GIF de demonstração exibido na seção "Demonstração". */
+  demoGif: { url: demoGifAsset.url, width: 960, height: 540 },
 };
 
 export type Plan = {
@@ -27,23 +31,33 @@ export type Plan = {
   highlighted?: boolean;
 };
 
-/** Dois planos: mensal e anual. PLACEHOLDERS: substitua preços, descrições e itens pelos reais. */
+/** Preço do plano mensal, em reais. O anual é calculado a partir dele. */
+export const monthlyPrice = 29.9;
+/** O plano anual custa o valor desta quantidade de meses. */
+export const annualBilledMonths = 11;
+export const annualPrice = monthlyPrice * annualBilledMonths;
+
+export function formatBRL(value: number) {
+  return `R$ ${value.toFixed(2).replace(".", ",")}`;
+}
+
+/** Dois planos: mensal e anual. Itens de cada plano são opcionais (lista vazia = não aparece). */
 export const plans: Plan[] = [
   {
     name: "Mensal",
-    price: "R$ —",
+    price: formatBRL(monthlyPrice),
     period: "por mês",
-    description: "Descrição curta deste plano.",
-    features: ["Item incluído no plano", "Item incluído no plano", "Item incluído no plano"],
+    description: "Assinatura com cobrança mensal.",
+    features: [],
     cta: "Começar agora",
     checkoutUrl: "#precos",
   },
   {
     name: "Anual",
-    price: "R$ —",
+    price: formatBRL(annualPrice),
     period: "por ano",
-    description: "Descrição curta deste plano.",
-    features: ["Item incluído no plano", "Item incluído no plano", "Item incluído no plano"],
+    description: `12 meses pelo valor de ${annualBilledMonths}.`,
+    features: [],
     cta: "Começar agora",
     checkoutUrl: "#precos",
     highlighted: true,
@@ -57,14 +71,13 @@ export const faqs = [
       "Você reúne os arquivos das câmeras e dos gravadores de áudio do seu projeto e o Tuco Sync faz a sincronização automaticamente. Com tudo alinhado na timeline, é só exportar o projeto e seguir para a edição.",
   },
   {
-    // PLACEHOLDER: informe os sistemas operacionais compatíveis.
     question: "Quais sistemas operacionais são compatíveis?",
-    answer: "As informações de compatibilidade serão publicadas aqui em breve.",
+    answer:
+      "O Tuco Sync é compatível com macOS em Macs com chip Apple Silicon (linha M, como o M1).",
   },
   {
-    // PLACEHOLDER: explique o modelo de licença.
     question: "Como funciona a licença?",
-    answer: "Os detalhes da licença serão publicados em breve, junto com os planos.",
+    answer: `A licença é por assinatura. No plano mensal, a cobrança é de ${formatBRL(monthlyPrice)} por mês. No plano anual, você paga o valor de ${annualBilledMonths} meses: ${formatBRL(annualPrice)} por ano.`,
   },
   {
     question: "Como obter suporte?",

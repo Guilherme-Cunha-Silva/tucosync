@@ -33,3 +33,4 @@ use the editor.
 - Editable site content (checkout links, plans, FAQ, contact, demo video) lives in `src/config/site.ts`; sections in `src/components/landing/` read from it. Why: the owner swaps links and prices without touching layout.
 - Single dark theme defined in `:root` of `src/styles.css` (no `.dark` block). Why: the brand is dark-only.
 - Scroll reveals use the CSS-only `.reveal` class (scroll timeline), not JS observers. Why: content stays visible without JS and during SSR.
+- The annual plan price is derived in `src/config/site.ts` from the monthly price times the billed months, never typed separately. Why: prices on cards and in the FAQ stay consistent when the owner changes the monthly value.
