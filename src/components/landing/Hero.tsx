@@ -1,4 +1,5 @@
-import { ArrowDown } from "lucide-react";
+import { Download } from "lucide-react";
+import { site } from "@/config/site";
 import appAsset from "@/assets/tuco-sync-tela.webp.asset.json";
 import { CtaLink } from "./CtaLink";
 import { WaveBands } from "./WaveBands";
@@ -21,9 +22,9 @@ export function Hero() {
           que realmente importa: editar.
         </p>
         <div className="hero-in mt-9 flex justify-center [animation-delay:240ms]">
-          <CtaLink href="#recursos" size="lg">
-            Conhecer o Tuco Sync
-            <ArrowDown className="size-4" />
+          <CtaLink href={site.downloadUrl} size="lg">
+            Baixar Tuco Sync
+            <Download className="size-4" />
           </CtaLink>
         </div>
       </div>
