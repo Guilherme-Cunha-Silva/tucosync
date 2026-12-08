@@ -1,0 +1,142 @@
+import { AudioWaveform, MousePointerClick, Play, Video, Workflow } from "lucide-react";
+import { site } from "@/config/site";
+import { WaveBands } from "./WaveBands";
+
+const benefits = [
+  {
+    icon: AudioWaveform,
+    title: "Sincronização automática",
+    text: "O Tuco Sync alinha áudio e vídeo por você, sem precisar casar clipe por clipe.",
+  },
+  {
+    icon: Video,
+    title: "Agilidade em projetos multicâmera",
+    text: "Várias câmeras e gravadores de áudio organizados na mesma timeline.",
+  },
+  {
+    icon: MousePointerClick,
+    title: "Menos trabalho manual",
+    text: "Troque a parte repetitiva do processo por poucos cliques.",
+  },
+  {
+    icon: Workflow,
+    title: "Fluxo de edição mais eficiente",
+    text: "Comece a edição com o material já sincronizado e pronto para o corte.",
+  },
+];
+
+export function Benefits() {
+  return (
+    <section id="recursos" className="border-t border-border px-5 py-24 md:py-32">
+      <div className="mx-auto max-w-6xl">
+        <div className="reveal max-w-2xl">
+          <p className="eyebrow">Recursos</p>
+          <h2 className="mt-4 font-display text-4xl leading-tight font-bold tracking-tight text-balance md:text-5xl">
+            Menos tempo sincronizando. Mais tempo editando.
+          </h2>
+        </div>
+
+        <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+          {benefits.map(({ icon: Icon, title, text }, index) => (
+            <article
+              key={title}
+              className="reveal group bg-background p-7 transition-colors duration-300 hover:bg-surface"
+            >
+              <div className="flex items-center justify-between">
+                <span className="inline-flex size-11 items-center justify-center rounded-xl border border-border bg-card text-primary-glow transition-colors group-hover:border-primary/50">
+                  <Icon className="size-5" />
+                </span>
+                <span className="font-mono text-xs text-muted-foreground">0{index + 1}</span>
+              </div>
+              <h3 className="mt-8 font-display text-xl leading-snug font-semibold">{title}</h3>
+              <p className="mt-3 text-[0.95rem] leading-relaxed text-muted-foreground">{text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const audiences = [
+  {
+    title: "Videomakers de casamento",
+    text: "Cerimônia, festa, várias câmeras e gravadores de áudio. Deixe a sincronização com o Tuco Sync e comece a edição mais cedo.",
+  },
+  {
+    title: "Produtoras",
+    text: "Eventos e gravações multicâmera chegam à edição já sincronizados, projeto após projeto.",
+  },
+  {
+    title: "Editores profissionais",
+    text: "Menos tempo alinhando clipes à mão, mais tempo dedicado ao corte, ao ritmo e à história.",
+  },
+];
+
+export function Audience() {
+  return (
+    <section id="produto" className="border-t border-border bg-surface px-5 py-24 md:py-32">
+      <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20">
+        <div className="reveal lg:sticky lg:top-28 lg:self-start">
+          <p className="eyebrow">Produto</p>
+          <h2 className="mt-4 font-display text-4xl leading-tight font-bold tracking-tight text-balance md:text-5xl">
+            Feito para quem vive de vídeo.
+          </h2>
+          <p className="mt-5 max-w-md text-lg text-muted-foreground">
+            Um aplicativo de sincronização de áudio e vídeo pensado para a rotina de casamentos,
+            eventos e gravações multicâmera.
+          </p>
+        </div>
+
+        <ul className="divide-y divide-border border-y border-border">
+          {audiences.map(({ title, text }, index) => (
+            <li key={title} className="reveal grid grid-cols-[auto_minmax(0,1fr)] gap-6 py-8">
+              <span className="pt-1.5 font-mono text-xs text-primary-glow">0{index + 1}</span>
+              <div>
+                <h3 className="font-display text-2xl font-semibold">{title}</h3>
+                <p className="mt-2 leading-relaxed text-muted-foreground">{text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+export function Demo() {
+  return (
+    <section id="demonstracao" className="border-t border-border px-5 py-24 md:py-32">
+      <div className="mx-auto max-w-5xl">
+        <div className="reveal text-center">
+          <p className="eyebrow">Demonstração</p>
+          <h2 className="mt-4 font-display text-4xl leading-tight font-bold tracking-tight md:text-5xl">
+            Veja o Tuco Sync em ação.
+          </h2>
+        </div>
+
+        <div className="reveal relative isolate mt-12 aspect-video overflow-hidden rounded-2xl border border-border bg-card md:rounded-3xl">
+          {site.demoVideoEmbedUrl ? (
+            <iframe
+              src={site.demoVideoEmbedUrl}
+              title="Demonstração do Tuco Sync"
+              loading="lazy"
+              allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen"
+              className="size-full"
+            />
+          ) : (
+            <>
+              <WaveBands />
+              <div className="flex size-full flex-col items-center justify-center gap-5 text-center">
+                <span className="inline-flex size-18 items-center justify-center rounded-full border border-input bg-background/60 backdrop-blur-md md:size-20">
+                  <Play className="size-7 translate-x-0.5 fill-foreground text-foreground" />
+                </span>
+                <p className="eyebrow">Vídeo de demonstração em breve</p>
+              </div>
+            </>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}

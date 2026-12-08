@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Editable site content (checkout links, plans, FAQ, contact, demo video) lives in `src/config/site.ts`; sections in `src/components/landing/` read from it. Why: the owner swaps links and prices without touching layout.
+- Single dark theme defined in `:root` of `src/styles.css` (no `.dark` block). Why: the brand is dark-only.
+- Scroll reveals use the CSS-only `.reveal` class (scroll timeline), not JS observers. Why: content stays visible without JS and during SSR.

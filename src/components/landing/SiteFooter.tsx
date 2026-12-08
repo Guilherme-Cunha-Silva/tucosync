@@ -1,0 +1,44 @@
+import { site } from "@/config/site";
+import { CtaLink } from "./CtaLink";
+import { WaveBands } from "./WaveBands";
+
+export function FinalCta() {
+  return (
+    <section className="relative isolate overflow-hidden border-t border-border px-5 py-28 text-center md:py-36">
+      <WaveBands />
+      <h2 className="reveal mx-auto max-w-3xl font-display text-4xl leading-tight font-extrabold tracking-tight text-balance md:text-6xl">
+        Sincronize a sua próxima produção em segundos.
+      </h2>
+      <div className="reveal mt-9 flex justify-center">
+        <CtaLink href={site.checkoutUrl} size="lg">
+          Começar agora
+        </CtaLink>
+      </div>
+    </section>
+  );
+}
+
+export function SiteFooter() {
+  const linkClass = "text-sm text-muted-foreground transition-colors hover:text-foreground";
+
+  return (
+    <footer className="border-t border-border px-5 py-10">
+      <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+        <p className="font-display text-lg font-bold tracking-tight">
+          <span className="text-primary-glow">TUCO</span> Sync
+        </p>
+        <nav className="flex flex-wrap gap-x-8 gap-y-3" aria-label="Rodapé">
+          <a href={`mailto:${site.contactEmail}`} className={linkClass}>
+            Contato
+          </a>
+          <a href={site.termsUrl} className={linkClass}>
+            Termos de uso
+          </a>
+          <a href={site.privacyUrl} className={linkClass}>
+            Política de privacidade
+          </a>
+        </nav>
+      </div>
+    </footer>
+  );
+}

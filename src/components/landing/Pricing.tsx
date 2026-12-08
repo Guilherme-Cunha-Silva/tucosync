@@ -1,0 +1,54 @@
+import { Check } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { plans } from "@/config/site";
+import { CtaLink } from "./CtaLink";
+
+export function Pricing() {
+  return (
+    <section id="precos" className="border-t border-border bg-surface px-5 py-24 md:py-32">
+      <div className="mx-auto max-w-6xl">
+        <div className="reveal text-center">
+          <p className="eyebrow">Preços</p>
+          <h2 className="mt-4 font-display text-4xl leading-tight font-bold tracking-tight md:text-5xl">
+            Planos e licenças.
+          </h2>
+          <p className="mx-auto mt-4 max-w-xl text-lg text-muted-foreground">
+            Escolha a opção que acompanha o ritmo da sua produção.
+          </p>
+        </div>
+
+        <div className="mt-14 grid gap-5 lg:grid-cols-3">
+          {plans.map((plan) => (
+            <article
+              key={plan.name}
+              className={cn(
+                "reveal flex flex-col rounded-2xl border bg-background p-8",
+                plan.highlighted ? "border-primary/60 shadow-(--shadow-glow)" : "border-border",
+              )}
+            >
+              <h3 className="eyebrow text-foreground">{plan.name}</h3>
+              <p className="mt-6 font-display text-5xl font-bold tracking-tight">{plan.price}</p>
+              <p className="mt-2 text-sm text-muted-foreground">{plan.period}</p>
+              <p className="mt-6 text-muted-foreground">{plan.description}</p>
+              <ul className="mt-6 mb-8 space-y-3 border-t border-border pt-6">
+                {plan.features.map((feature, index) => (
+                  <li key={index} className="flex items-start gap-3 text-[0.95rem]">
+                    <Check className="mt-0.5 size-4 shrink-0 text-primary-glow" />
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+              <CtaLink
+                href={plan.checkoutUrl}
+                variant={plan.highlighted ? "primary" : "outline"}
+                className="mt-auto w-full"
+              >
+                {plan.cta}
+              </CtaLink>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,46 @@
+import { ArrowDown } from "lucide-react";
+import appAsset from "@/assets/tuco-sync-app.webp.asset.json";
+import { CtaLink } from "./CtaLink";
+import { WaveBands } from "./WaveBands";
+
+export function Hero() {
+  return (
+    <section id="topo" className="relative isolate overflow-hidden px-5 pt-36 pb-20 md:pt-44 md:pb-28">
+      <WaveBands />
+
+      <div className="mx-auto max-w-4xl text-center">
+        <p className="eyebrow hero-in">Sincronização de áudio e vídeo · Multicâmera</p>
+        <h1 className="hero-in mt-6 font-display text-[2.6rem] leading-[1.02] font-extrabold tracking-tight text-balance [animation-delay:80ms] sm:text-6xl md:text-7xl">
+          Seu tempo é valioso.{" "}
+          <span className="bg-linear-to-r from-primary-glow to-primary bg-clip-text text-transparent">
+            Sincronize em segundos.
+          </span>
+        </h1>
+        <p className="hero-in mx-auto mt-6 max-w-2xl text-lg text-pretty text-muted-foreground [animation-delay:160ms] md:text-xl">
+          Automatize a sincronização de áudio e vídeo das suas produções e tenha mais tempo para o
+          que realmente importa: editar.
+        </p>
+        <div className="hero-in mt-9 flex justify-center [animation-delay:240ms]">
+          <CtaLink href="#recursos" size="lg">
+            Conhecer o Tuco Sync
+            <ArrowDown className="size-4" />
+          </CtaLink>
+        </div>
+      </div>
+
+      <figure className="hero-in mx-auto mt-16 max-w-6xl [animation-delay:360ms] md:mt-20">
+        <div className="rounded-2xl border border-border bg-card p-1.5 shadow-(--shadow-glow) md:rounded-3xl md:p-2">
+          <img
+            src={appAsset.url}
+            alt="Tela do Tuco Sync com quatro câmeras e duas trilhas de áudio sincronizadas na timeline"
+            width={1600}
+            height={1048}
+            fetchPriority="high"
+            className="h-auto w-full rounded-xl md:rounded-2xl"
+          />
+        </div>
+        <figcaption className="eyebrow mt-5 text-center">Tela real do aplicativo</figcaption>
+      </figure>
+    </section>
+  );
+}
