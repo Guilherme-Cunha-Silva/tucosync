@@ -1,4 +1,4 @@
-import { Check } from "lucide-react";
+import { Download } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { plans } from "@/config/site";
 import { CtaLink } from "./CtaLink";
@@ -13,7 +13,7 @@ export function Pricing() {
             Mensal ou anual.
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-lg text-muted-foreground">
-            Escolha a opção que acompanha o ritmo da sua produção.
+            Escolha seu plano e assine diretamente dentro do aplicativo.
           </p>
         </div>
 
@@ -41,11 +41,12 @@ export function Pricing() {
                 </ul>
               )}
               <CtaLink
-                href={plan.checkoutUrl}
+                href={plan.downloadUrl}
                 variant={plan.highlighted ? "primary" : "outline"}
                 className="mt-auto w-full"
               >
-                {plan.cta}
+                <Download className="size-4" />
+                Baixar e assinar no app
               </CtaLink>
             </article>
           ))}
