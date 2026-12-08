@@ -17,7 +17,7 @@ type Props = {
   className?: string;
 };
 
-/** Botão de ação. Aceita âncoras da página ou links externos de checkout. */
+/** Botão de ação para navegação interna ou links externos. */
 export function CtaLink({ href, children, variant = "primary", size = "md", className }: Props) {
   return (
     <a
