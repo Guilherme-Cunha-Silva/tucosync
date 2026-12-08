@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Download, Menu, X } from "lucide-react";
 import iconAsset from "@/assets/tuco-sync-icon.png.asset.json";
 import { site } from "@/config/site";
 import { CtaLink } from "./CtaLink";
@@ -36,8 +36,9 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <CtaLink href={site.checkoutUrl} variant="light">
-            Começar agora
+          <CtaLink href={site.downloadUrl} variant="light">
+            <Download className="size-4" />
+            Baixar para macOS
           </CtaLink>
           <button
             type="button"
