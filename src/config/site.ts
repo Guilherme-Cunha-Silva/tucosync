@@ -1,14 +1,14 @@
 /**
  * Conteúdo editável do site Tuco Sync.
- * Troque aqui links de checkout, planos, contato e o vídeo de demonstração.
+ * Atualize aqui o link de download, planos, contato e o vídeo de demonstração.
  */
 
 import demoGifAsset from "@/assets/tuco-sync-demo.gif.asset.json";
 
 export const site = {
   name: "Tuco Sync",
-  /** Link usado pelos botões "Começar agora". Troque por um link externo de checkout quando existir. */
-  checkoutUrl: "#precos",
+  /** Download público do instalador para macOS. Atualize este link a cada nova versão. */
+  downloadUrl: "https://github.com/Guilherme-Cunha-Silva/tucosync/releases/download/v1.0.0/Tuco.Sync.dmg",
   /** E-mail de contato exibido no rodapé e no FAQ. */
   contactEmail: "contato@tucosync.com",
   termsUrl: "#",
@@ -26,8 +26,8 @@ export type Plan = {
   description: string;
   features: string[];
   cta: string;
-  /** Link externo de checkout deste plano. */
-  checkoutUrl: string;
+  /** O usuário baixa o app e contrata a assinatura dentro dele. */
+  downloadUrl: string;
   highlighted?: boolean;
 };
 
@@ -49,8 +49,8 @@ export const plans: Plan[] = [
     period: "por mês",
     description: "Assinatura com cobrança mensal.",
     features: [],
-    cta: "Começar agora",
-    checkoutUrl: "#precos",
+    cta: "Assinar no aplicativo",
+    downloadUrl: "https://github.com/Guilherme-Cunha-Silva/tucosync/releases/download/v1.0.0/Tuco.Sync.dmg",
   },
   {
     name: "Anual",
@@ -58,8 +58,8 @@ export const plans: Plan[] = [
     period: "por ano",
     description: `12 meses pelo valor de ${annualBilledMonths}.`,
     features: [],
-    cta: "Começar agora",
-    checkoutUrl: "#precos",
+    cta: "Assinar no aplicativo",
+    downloadUrl: "https://github.com/Guilherme-Cunha-Silva/tucosync/releases/download/v1.0.0/Tuco.Sync.dmg",
     highlighted: true,
   },
 ];
@@ -85,7 +85,7 @@ export const faqs = [
   },
 ];
 
-/** Abre links externos (checkout) em nova aba; âncoras da página rolam normalmente. */
+/** Abre links externos em nova aba; âncoras da página rolam normalmente. */
 export function linkProps(url: string) {
   return /^https?:\/\//.test(url)
     ? { href: url, target: "_blank", rel: "noopener noreferrer" }
