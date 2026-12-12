@@ -7,6 +7,7 @@ import { CtaLink } from "./CtaLink";
 const links = [
   { label: "Produto", href: "#produto" },
   { label: "Recursos", href: "#recursos" },
+  { label: "Proxies", href: "#proxies" },
   { label: "Preços", href: "#precos" },
 ];
 
