@@ -33,7 +33,7 @@ export function Hero() {
             macOS · Apple Silicon. Windows em desenvolvimento.
           </p>
           <p className="text-xs text-muted-foreground">
-            Sem cobrança durante o período de teste. Assinatura direto no aplicativo.
+            Teste por 30 dias. Assinatura direto no aplicativo.
           </p>
         </div>
       </div>
