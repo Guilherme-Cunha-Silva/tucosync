@@ -1,4 +1,5 @@
-import { AudioWaveform, Check, ChevronsUpDown, HardDrive, MousePointerClick, Video, Workflow } from "lucide-react";
+import { AudioWaveform, Check, MousePointerClick, Video, Workflow } from "lucide-react";
+import proxyQueueAsset from "@/assets/tuco-sync-fila-proxies.webp.asset.json";
 import { site } from "@/config/site";
 
 const benefits = [
@@ -57,16 +58,6 @@ export function Benefits() {
   );
 }
 
-// Miniatura da timeline: [recuo %, largura %] de cada clipe na trilha.
-const proxyTracks: { label: string; audio?: boolean; clips: [number, number][] }[] = [
-  { label: "V1", clips: [[6, 9], [1, 30], [1, 14], [1, 22]] },
-  { label: "V2", clips: [[6, 12], [3, 8], [9, 38]] },
-  { label: "V3", clips: [[10, 26], [1, 16], [1, 24]] },
-  { label: "A1", audio: true, clips: [[2, 94]] },
-];
-
-const proxySteps = ["Sincronize o projeto", "Escolha H.264 ou ProRes Proxy", "Clique em Proxies"];
-
 export function ProxyGeneration() {
   return (
     <section id="proxies" className="border-t border-border bg-surface px-5 py-24 md:py-32">
@@ -109,62 +100,20 @@ export function ProxyGeneration() {
           </p>
         </div>
 
-        <div className="reveal relative">
+        <figure className="reveal relative mx-auto w-full max-w-lg">
           <div className="absolute -inset-8 rounded-full bg-primary/10 blur-3xl" />
-          <div
-            aria-hidden="true"
-            className="relative overflow-hidden rounded-2xl border border-border bg-[#0b0d14] shadow-(--shadow-glow)"
-          >
-            <div className="space-y-1.5 p-4 md:p-5">
-              {proxyTracks.map(({ label, clips, audio }) => (
-                <div key={label} className="grid grid-cols-[2.25rem_minmax(0,1fr)] items-center gap-3">
-                  <span className="font-mono text-[11px] font-semibold text-muted-foreground">{label}</span>
-                  <div className="flex h-9 gap-1 rounded-md bg-white/[0.03] p-0.5 md:h-10">
-                    {clips.map(([offset, width], index) => (
-                      <span
-                        key={index}
-                        style={{ marginLeft: `${offset}%`, width: `${width}%` }}
-                        className={
-                          audio
-                            ? "proxy-wave rounded-[5px] bg-emerald-500 text-emerald-900/70"
-                            : "proxy-wave rounded-[5px] bg-blue-600 text-blue-950/60"
-                        }
-                      />
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-white/[0.02] px-4 py-3.5 md:px-5">
-              <div className="flex min-w-0 items-center gap-2.5">
-                <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-full border-2 border-primary text-primary-glow">
-                  <Check className="size-3.5" />
-                </span>
-                <p className="truncate text-sm font-semibold">Sincronização concluída!</p>
-              </div>
-              <div className="flex shrink-0 items-center gap-2">
-                <span className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm font-medium">
-                  720p H.264
-                  <ChevronsUpDown className="size-3.5 text-muted-foreground" />
-                </span>
-                <span className="inline-flex items-center gap-2 rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-3 py-2 text-sm font-semibold text-emerald-400 ring-4 ring-emerald-500/15">
-                  <HardDrive className="size-4" />
-                  Proxies
-                </span>
-              </div>
-            </div>
+          <div className="relative rounded-2xl border border-border bg-card p-1.5 shadow-(--shadow-glow)">
+            <img
+              src={proxyQueueAsset.url}
+              alt="Fila de Proxies do Tuco Sync codificando arquivos de câmera em 720p H.264, com o progresso de cada clipe"
+              width={1144}
+              height={1142}
+              loading="lazy"
+              className="h-auto w-full rounded-xl"
+            />
           </div>
-
-          <ol className="mt-6 grid gap-4 sm:grid-cols-3">
-            {proxySteps.map((step, index) => (
-              <li key={step} className="flex items-start gap-3 text-sm leading-snug text-muted-foreground">
-                <span className="font-mono text-xs text-primary-glow">0{index + 1}</span>
-                {step}
-              </li>
-            ))}
-          </ol>
-        </div>
+          <figcaption className="eyebrow relative mt-5 text-center">Fila de proxies no aplicativo</figcaption>
+        </figure>
       </div>
     </section>
   );
