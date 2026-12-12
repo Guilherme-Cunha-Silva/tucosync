@@ -31,7 +31,7 @@ export type Plan = {
   highlighted?: boolean;
 };
 
-/** Preço do plano mensal, em reais. O anual é calculado a partir dele. */
+/** Preço do plano mensal, em reais. O anual é calculado a partir do mensal vezes os meses cobrados. */
 export const monthlyPrice = 29.9;
 /** O plano anual custa o valor desta quantidade de meses. */
 export const annualBilledMonths = 11;
@@ -68,7 +68,17 @@ export const faqs = [
   {
     question: "Como funciona o Tuco Sync?",
     answer:
-      "Você reúne os arquivos das câmeras e dos gravadores de áudio do seu projeto e o Tuco Sync faz a sincronização automaticamente. Com tudo alinhado na timeline, é só exportar o projeto e seguir para a edição.",
+      "O Tuco Sync sincroniza automaticamente áudio e vídeo de projetos multicâmera. Depois, você também pode gerar proxies em H.264 ou Apple ProRes Proxy para preparar o material e seguir para uma edição mais fluida.",
+  },
+  {
+    question: "Quais formatos de proxy estão disponíveis?",
+    answer:
+      "Você pode gerar proxies em H.264 ou Apple ProRes Proxy. São opções para preparar versões mais leves dos arquivos e adaptar o fluxo de trabalho às necessidades de cada projeto.",
+  },
+  {
+    question: "Os proxies substituem os arquivos originais?",
+    answer:
+      "Não. Os proxies são versões de trabalho para facilitar a edição. Os arquivos originais continuam sendo a mídia de origem do projeto.",
   },
   {
     question: "Quais sistemas operacionais são compatíveis?",
@@ -87,7 +97,7 @@ export const faqs = [
 
 /** Abre links externos em nova aba; âncoras da página rolam normalmente. */
 export function linkProps(url: string) {
-  return /^https?:\/\//.test(url)
+  return /^https?:\\/\\//.test(url)
     ? { href: url, target: "_blank", rel: "noopener noreferrer" }
     : { href: url };
 }
