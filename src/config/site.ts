@@ -10,14 +10,11 @@ export const site = {
   /** Download público do instalador para macOS. Atualize este link a cada nova versão. */
   downloadUrl: "https://github.com/Guilherme-Cunha-Silva/tucosync/releases/download/v1.0.0/Tuco.Sync.dmg",
   /** Dias de teste gratuito antes da assinatura. Aparece nos botões, nos preços e no FAQ. */
-  trialDays: 10,
-  /** E-mail de contato exibido no rodapé e no FAQ. */
+  trialDays: 30,
   contactEmail: "tuco.sync@gmail.com",
   termsUrl: "#",
   privacyUrl: "#",
-  /** URL de incorporação (embed) de um vídeo de demonstração. Se preenchido, substitui o GIF. */
   demoVideoEmbedUrl: "",
-  /** GIF de demonstração exibido na seção "Demonstração". */
   demoGif: { url: demoGifAsset.url, width: 960, height: 540 },
 };
 
@@ -28,14 +25,11 @@ export type Plan = {
   description: string;
   features: string[];
   cta: string;
-  /** O usuário baixa o app e contrata a assinatura dentro dele. */
   downloadUrl: string;
   highlighted?: boolean;
 };
 
-/** Preço do plano mensal, em reais. O anual é calculado a partir do mensal vezes os meses cobrados. */
 export const monthlyPrice = 29.9;
-/** O plano anual custa o valor desta quantidade de meses. */
 export const annualBilledMonths = 11;
 export const annualPrice = monthlyPrice * annualBilledMonths;
 
@@ -43,7 +37,6 @@ export function formatBRL(value: number) {
   return `R$ ${value.toFixed(2).replace(".", ",")}`;
 }
 
-/** Dois planos: mensal e anual. Itens de cada plano são opcionais (lista vazia = não aparece). */
 export const plans: Plan[] = [
   {
     name: "Mensal",
@@ -52,7 +45,7 @@ export const plans: Plan[] = [
     description: "Assinatura com cobrança mensal.",
     features: [],
     cta: "Assinar no aplicativo",
-    downloadUrl: "https://github.com/Guilherme-Cunha-Silva/tucosync/releases/download/v1.0.0/Tuco.Sync.dmg",
+    downloadUrl: site.downloadUrl,
   },
   {
     name: "Anual",
@@ -61,16 +54,16 @@ export const plans: Plan[] = [
     description: `12 meses pelo valor de ${annualBilledMonths}.`,
     features: [],
     cta: "Assinar no aplicativo",
-    downloadUrl: "https://github.com/Guilherme-Cunha-Silva/tucosync/releases/download/v1.0.0/Tuco.Sync.dmg",
+    downloadUrl: site.downloadUrl,
     highlighted: true,
   },
 ];
 
 export const faqs = [
   {
-    question: "Como funciona o Tuco Sync?",
+    question: "Com quais editores posso trabalhar?",
     answer:
-      "O Tuco Sync sincroniza automaticamente áudio e vídeo de projetos multicâmera. Depois, você também pode gerar proxies em H.264 ou Apple ProRes Proxy para preparar o material e seguir para uma edição mais fluida.",
+      "O Tuco Sync foi desenvolvido para preparar projetos que seguem para edição no Adobe Premiere Pro e no DaVinci Resolve. Ele organiza a sincronização e a geração de proxies para dar continuidade ao seu fluxo de pós-produção.",
   },
   {
     question: "Quais formatos de proxy estão disponíveis?",
@@ -85,7 +78,12 @@ export const faqs = [
   {
     question: "Quais sistemas operacionais são compatíveis?",
     answer:
-      "O Tuco Sync é compatível com macOS em Macs com chip Apple Silicon (linha M, como o M1).",
+      "No momento, o Tuco Sync está disponível para macOS em Macs com Apple Silicon (linha M, como M1, M2, M3 e M4). A versão para Windows está em desenvolvimento.",
+  },
+  {
+    question: "Por que o Mac pode mostrar um aviso ao instalar?",
+    answer:
+      "O aplicativo ainda não possui assinatura e notarização da Apple. Por isso, o macOS pode exibir um aviso na primeira abertura. Na seção Instalação no Mac, explicamos como autorizar somente o Tuco Sync em Privacidade e Segurança, sem desativar a proteção geral do sistema.",
   },
   {
     question: "Posso testar antes de assinar?",
@@ -101,7 +99,6 @@ export const faqs = [
   },
 ];
 
-/** Abre links externos em nova aba; âncoras da página rolam normalmente. */
 export function linkProps(url: string) {
   return /^https?:\/\//.test(url)
     ? { href: url, target: "_blank", rel: "noopener noreferrer" }
