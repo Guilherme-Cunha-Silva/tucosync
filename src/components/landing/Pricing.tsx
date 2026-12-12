@@ -29,7 +29,7 @@ export function Pricing() {
               <h3 className="eyebrow text-foreground">{plan.name}</h3>
               <p className="mt-6 font-display text-5xl font-bold tracking-tight">{plan.price}</p>
               <p className="mt-2 text-sm text-muted-foreground">{plan.period}</p>
-              <p className="mt-6 text-muted-foreground">{plan.description}</p>
+              <p className="mt-6 mb-8 text-muted-foreground">{plan.description}</p>
               {plan.features.length > 0 && (
                 <ul className="mt-6 space-y-3 border-t border-border pt-6">
                   {plan.features.map((feature, index) => (
