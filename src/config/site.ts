@@ -10,7 +10,7 @@ export const site = {
   /** Download público do instalador para macOS. Atualize este link a cada nova versão. */
   downloadUrl: "https://github.com/Guilherme-Cunha-Silva/tucosync/releases/download/v1.0.0/Tuco.Sync.dmg",
   /** E-mail de contato exibido no rodapé e no FAQ. */
-  contactEmail: "contato@tucosync.com",
+  contactEmail: "tuco.sync@gmail.com",
   termsUrl: "#",
   privacyUrl: "#",
   /** URL de incorporação (embed) de um vídeo de demonstração. Se preenchido, substitui o GIF. */
