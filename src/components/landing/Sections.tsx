@@ -1,4 +1,4 @@
-import { AudioWaveform, Check, Cpu, FileVideo, HardDrive, MousePointerClick, Video, Workflow, Zap } from "lucide-react";
+import { AudioWaveform, Check, ChevronsUpDown, HardDrive, MousePointerClick, Video, Workflow } from "lucide-react";
 import { site } from "@/config/site";
 
 const benefits = [
@@ -57,12 +57,22 @@ export function Benefits() {
   );
 }
 
+// Miniatura da timeline: [recuo %, largura %] de cada clipe na trilha.
+const proxyTracks: { label: string; audio?: boolean; clips: [number, number][] }[] = [
+  { label: "V1", clips: [[6, 9], [1, 30], [1, 14], [1, 22]] },
+  { label: "V2", clips: [[6, 12], [3, 8], [9, 38]] },
+  { label: "V3", clips: [[10, 26], [1, 16], [1, 24]] },
+  { label: "A1", audio: true, clips: [[2, 94]] },
+];
+
+const proxySteps = ["Sincronize o projeto", "Escolha H.264 ou ProRes Proxy", "Clique em Proxies"];
+
 export function ProxyGeneration() {
   return (
     <section id="proxies" className="border-t border-border bg-surface px-5 py-24 md:py-32">
       <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20">
         <div className="reveal">
-          <p className="eyebrow">Novo recurso · Geração de proxies</p>
+          <p className="eyebrow">Geração de proxies</p>
           <h2 className="mt-4 font-display text-4xl leading-tight font-bold tracking-tight text-balance md:text-5xl">
             Arquivos mais leves. Uma edição mais fluida.
           </h2>
@@ -101,66 +111,59 @@ export function ProxyGeneration() {
 
         <div className="reveal relative">
           <div className="absolute -inset-8 rounded-full bg-primary/10 blur-3xl" />
-          <div className="relative overflow-hidden rounded-2xl border border-border bg-background p-5 shadow-(--shadow-glow) md:p-7">
-            <div className="flex items-center justify-between border-b border-border pb-4">
-              <div className="flex items-center gap-3">
-                <span className="inline-flex size-10 items-center justify-center rounded-xl border border-border bg-card text-primary-glow">
-                  <Cpu className="size-5" />
-                </span>
-                <div>
-                  <p className="font-display text-sm font-semibold">Proxy Generator</p>
-                  <p className="text-xs text-muted-foreground">Prepare sua mídia para editar</p>
+          <div
+            aria-hidden="true"
+            className="relative overflow-hidden rounded-2xl border border-border bg-[#0b0d14] shadow-(--shadow-glow)"
+          >
+            <div className="space-y-1.5 p-4 md:p-5">
+              {proxyTracks.map(({ label, clips, audio }) => (
+                <div key={label} className="grid grid-cols-[2.25rem_minmax(0,1fr)] items-center gap-3">
+                  <span className="font-mono text-[11px] font-semibold text-muted-foreground">{label}</span>
+                  <div className="flex h-9 gap-1 rounded-md bg-white/[0.03] p-0.5 md:h-10">
+                    {clips.map(([offset, width], index) => (
+                      <span
+                        key={index}
+                        style={{ marginLeft: `${offset}%`, width: `${width}%` }}
+                        className={
+                          audio
+                            ? "proxy-wave rounded-[5px] bg-emerald-500 text-emerald-900/70"
+                            : "proxy-wave rounded-[5px] bg-blue-600 text-blue-950/60"
+                        }
+                      />
+                    ))}
+                  </div>
                 </div>
-              </div>
-              <span className="rounded-full border border-primary/30 bg-primary/10 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-primary-glow">
-                Workflow
-              </span>
+              ))}
             </div>
 
-            <div className="mt-6 rounded-xl border border-border bg-card/70 p-4">
-              <div className="flex items-center gap-3">
-                <span className="inline-flex size-10 items-center justify-center rounded-lg bg-muted text-muted-foreground">
-                  <FileVideo className="size-5" />
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-white/[0.02] px-4 py-3.5 md:px-5">
+              <div className="flex min-w-0 items-center gap-2.5">
+                <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-full border-2 border-primary text-primary-glow">
+                  <Check className="size-3.5" />
                 </span>
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium">Arquivos originais · 4K</p>
-                  <p className="text-xs text-muted-foreground">Múltiplas câmeras e gravações</p>
-                </div>
-                <span className="font-mono text-xs text-muted-foreground">SOURCE</span>
+                <p className="truncate text-sm font-semibold">Sincronização concluída!</p>
               </div>
-              <div className="my-4 ml-5 h-7 border-l border-dashed border-primary/50" />
-              <div className="grid gap-3 sm:grid-cols-2">
-                <div className="rounded-lg border border-border bg-background p-3">
-                  <div className="flex items-center gap-2 text-primary-glow">
-                    <Zap className="size-4" />
-                    <span className="font-mono text-xs font-semibold">H.264</span>
-                  </div>
-                  <p className="mt-2 text-xs text-muted-foreground">Proxy leve</p>
-                </div>
-                <div className="rounded-lg border border-primary/35 bg-primary/5 p-3">
-                  <div className="flex items-center gap-2 text-primary-glow">
-                    <HardDrive className="size-4" />
-                    <span className="font-mono text-xs font-semibold">PRORES PROXY</span>
-                  </div>
-                  <p className="mt-2 text-xs text-muted-foreground">Fluxo de edição</p>
-                </div>
+              <div className="flex shrink-0 items-center gap-2">
+                <span className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-sm font-medium">
+                  720p H.264
+                  <ChevronsUpDown className="size-3.5 text-muted-foreground" />
+                </span>
+                <span className="inline-flex items-center gap-2 rounded-lg border border-emerald-500/50 bg-emerald-500/10 px-3 py-2 text-sm font-semibold text-emerald-400 ring-4 ring-emerald-500/15">
+                  <HardDrive className="size-4" />
+                  Proxies
+                </span>
               </div>
-            </div>
-
-            <div className="mt-4 flex items-center gap-3 rounded-xl border border-border bg-card/50 p-4">
-              <span className="inline-flex size-9 items-center justify-center rounded-lg bg-primary/15 text-primary-glow">
-                <Workflow className="size-4" />
-              </span>
-              <div className="min-w-0 flex-1">
-                <p className="text-sm font-medium">Pronto para a edição</p>
-                <p className="text-xs text-muted-foreground">Seu fluxo multicâmera, mais leve.</p>
-              </div>
-              <Check className="size-4 text-primary-glow" />
             </div>
           </div>
-          <p className="mt-4 text-center font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-            Sincronização + proxies · Tuco Sync
-          </p>
+
+          <ol className="mt-6 grid gap-4 sm:grid-cols-3">
+            {proxySteps.map((step, index) => (
+              <li key={step} className="flex items-start gap-3 text-sm leading-snug text-muted-foreground">
+                <span className="font-mono text-xs text-primary-glow">0{index + 1}</span>
+                {step}
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>

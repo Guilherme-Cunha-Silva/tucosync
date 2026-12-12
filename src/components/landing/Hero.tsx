@@ -1,6 +1,6 @@
 import { Download } from "lucide-react";
 import { site } from "@/config/site";
-import appAsset from "@/assets/tuco-sync-tela.webp.asset.json";
+import appAsset from "@/assets/tuco-sync-app.webp.asset.json";
 import { CtaLink } from "./CtaLink";
 import { WaveBands } from "./WaveBands";
 
@@ -35,7 +35,7 @@ export function Hero() {
             src={appAsset.url}
             alt="Tela do Tuco Sync com quatro câmeras e duas trilhas de áudio sincronizadas na timeline"
             width={1920}
-            height={1203}
+            height={1202}
             fetchPriority="high"
             className="h-auto w-full rounded-xl md:rounded-2xl"
           />

@@ -1,4 +1,4 @@
-import { Download } from "lucide-react";
+import { Check, Download } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { plans } from "@/config/site";
 import { CtaLink } from "./CtaLink";

@@ -185,3 +185,13 @@
     }
   }
 }
+
+/* Forma de onda dos clipes na miniatura da timeline (seção de proxies). */
+@utility proxy-wave {
+  display: block;
+  height: 100%;
+  background-image: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 5px);
+  background-size: 100% 55%;
+  background-position: center;
+  background-repeat: no-repeat;
+}
