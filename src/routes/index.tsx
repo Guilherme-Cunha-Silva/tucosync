@@ -2,13 +2,13 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Faq } from "@/components/landing/Faq";
 import { Hero } from "@/components/landing/Hero";
 import { Pricing } from "@/components/landing/Pricing";
-import { Audience, Benefits, Demo } from "@/components/landing/Sections";
+import { Audience, Benefits, Demo, ProxyGeneration } from "@/components/landing/Sections";
 import { FinalCta, SiteFooter } from "@/components/landing/SiteFooter";
 import { SiteHeader } from "@/components/landing/SiteHeader";
 
-const title = "Tuco Sync — Sincronização de áudio e vídeo para videomakers";
+const title = "Tuco Sync — Sincronização multicâmera e geração de proxies";
 const description =
-  "Automatize a sincronização de áudio e vídeo de casamentos, eventos e gravações multicâmera e tenha mais tempo para editar.";
+  "Sincronize áudio e vídeo automaticamente e gere proxies em H.264 ou Apple ProRes Proxy. Mais agilidade para editar casamentos, eventos e projetos multicâmera.";
 
 // No og:image here: hosting injects the project's social preview.
 export const Route = createFileRoute("/")({
@@ -32,6 +32,7 @@ function Index() {
       <main>
         <Hero />
         <Benefits />
+        <ProxyGeneration />
         <Audience />
         <Demo />
         <Pricing />
