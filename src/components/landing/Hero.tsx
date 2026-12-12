@@ -18,8 +18,8 @@ export function Hero() {
           </span>
         </h1>
         <p className="hero-in mx-auto mt-6 max-w-2xl text-lg text-pretty text-muted-foreground [animation-delay:160ms] md:text-xl">
-          Automatize a sincronização de áudio e vídeo das suas produções e tenha mais tempo para o
-          que realmente importa: editar.
+          Sincronize áudio e vídeo automaticamente e gere proxies em H.264 ou Apple ProRes Proxy. Um fluxo
+          mais ágil, do material bruto até a edição.
         </p>
         <div className="hero-in mt-9 flex justify-center [animation-delay:240ms]">
           <CtaLink href={site.downloadUrl} size="lg">
