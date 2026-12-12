@@ -21,11 +21,14 @@ export function Hero() {
           Sincronize áudio e vídeo automaticamente e gere proxies em H.264 ou Apple ProRes Proxy. Um fluxo
           mais ágil, do material bruto até a edição.
         </p>
-        <div className="hero-in mt-9 flex justify-center [animation-delay:240ms]">
+        <div className="hero-in mt-9 flex flex-col items-center gap-4 [animation-delay:240ms]">
           <CtaLink href={site.downloadUrl} size="lg">
-            Baixar Tuco Sync
+            Testar grátis por {site.trialDays} dias
             <Download className="size-4" />
           </CtaLink>
+          <p className="text-sm text-muted-foreground">
+            {site.trialDays} dias gratuitos. Gostou? Assine direto no aplicativo.
+          </p>
         </div>
       </div>
 

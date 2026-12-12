@@ -1,6 +1,6 @@
 import { Check, Download } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { plans } from "@/config/site";
+import { plans, site } from "@/config/site";
 import { CtaLink } from "./CtaLink";
 
 export function Pricing() {
@@ -13,7 +13,7 @@ export function Pricing() {
             Mensal ou anual.
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-lg text-muted-foreground">
-            Escolha seu plano e assine diretamente dentro do aplicativo.
+            Comece com {site.trialDays} dias gratuitos. Depois, escolha seu plano e assine diretamente dentro do aplicativo.
           </p>
         </div>
 
@@ -46,7 +46,7 @@ export function Pricing() {
                 className="mt-auto w-full"
               >
                 <Download className="size-4" />
-                Baixar e assinar no app
+                Testar grátis por {site.trialDays} dias
               </CtaLink>
             </article>
           ))}

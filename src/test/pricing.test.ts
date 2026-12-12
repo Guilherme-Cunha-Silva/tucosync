@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { plans } from "@/config/site";
+import { faqs, plans, site } from "@/config/site";
 
 describe("planos", () => {
   it("cobra R$ 29,90 no plano mensal", () => {
@@ -8,5 +8,10 @@ describe("planos", () => {
 
   it("cobra no plano anual o valor de 11 meses", () => {
     expect(plans.find((plan) => plan.name === "Anual")?.price).toBe("R$ 328,90");
+  });
+
+  it("oferece 10 dias de teste gratuito", () => {
+    expect(site.trialDays).toBe(10);
+    expect(faqs.find((faq) => faq.question === "Posso testar antes de assinar?")?.answer).toContain("10 dias");
   });
 });

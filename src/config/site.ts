@@ -9,6 +9,8 @@ export const site = {
   name: "Tuco Sync",
   /** Download público do instalador para macOS. Atualize este link a cada nova versão. */
   downloadUrl: "https://github.com/Guilherme-Cunha-Silva/tucosync/releases/download/v1.0.0/Tuco.Sync.dmg",
+  /** Dias de teste gratuito antes da assinatura. Aparece nos botões, nos preços e no FAQ. */
+  trialDays: 10,
   /** E-mail de contato exibido no rodapé e no FAQ. */
   contactEmail: "tuco.sync@gmail.com",
   termsUrl: "#",
@@ -86,8 +88,12 @@ export const faqs = [
       "O Tuco Sync é compatível com macOS em Macs com chip Apple Silicon (linha M, como o M1).",
   },
   {
+    question: "Posso testar antes de assinar?",
+    answer: `Sim. Você pode testar o Tuco Sync gratuitamente por ${site.trialDays} dias antes de assinar.`,
+  },
+  {
     question: "Como funciona a licença?",
-    answer: `A licença é por assinatura. No plano mensal, a cobrança é de ${formatBRL(monthlyPrice)} por mês. No plano anual, você paga o valor de ${annualBilledMonths} meses: ${formatBRL(annualPrice)} por ano.`,
+    answer: `Depois dos ${site.trialDays} dias gratuitos, a licença é por assinatura. No plano mensal, a cobrança é de ${formatBRL(monthlyPrice)} por mês. No plano anual, você paga o valor de ${annualBilledMonths} meses: ${formatBRL(annualPrice)} por ano.`,
   },
   {
     question: "Como obter suporte?",

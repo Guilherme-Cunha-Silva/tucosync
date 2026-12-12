@@ -10,11 +10,12 @@ export function FinalCta() {
       <h2 className="reveal mx-auto max-w-3xl font-display text-4xl leading-tight font-extrabold tracking-tight text-balance md:text-6xl">
         Pronto para sincronizar sua próxima produção?
       </h2>
-      <div className="reveal mt-9 flex justify-center">
+      <div className="reveal mt-9 flex flex-col items-center gap-4">
         <CtaLink href={site.downloadUrl} size="lg">
           <Download className="size-4" />
-          Baixar Tuco Sync
+          Testar grátis por {site.trialDays} dias
         </CtaLink>
+        <p className="text-sm text-muted-foreground">Baixe agora e use {site.trialDays} dias sem pagar.</p>
       </div>
     </section>
   );
