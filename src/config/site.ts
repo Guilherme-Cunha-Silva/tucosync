@@ -97,7 +97,7 @@ export const faqs = [
 
 /** Abre links externos em nova aba; âncoras da página rolam normalmente. */
 export function linkProps(url: string) {
-  return /^https?:\\/\\//.test(url)
+  return /^https?:\/\//.test(url)
     ? { href: url, target: "_blank", rel: "noopener noreferrer" }
     : { href: url };
 }
