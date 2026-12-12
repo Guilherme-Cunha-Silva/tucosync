@@ -13,7 +13,7 @@ export function FinalCta() {
       <div className="reveal mt-9 flex flex-col items-center gap-4">
         <CtaLink href={site.downloadUrl} size="lg">
           <Download className="size-4" />
-          Testar grátis por {site.trialDays} dias
+          Testar grátis
         </CtaLink>
         <p className="text-sm text-muted-foreground">Baixe agora e use {site.trialDays} dias sem pagar.</p>
       </div>

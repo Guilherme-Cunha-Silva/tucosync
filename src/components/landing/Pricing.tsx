@@ -46,7 +46,7 @@ export function Pricing() {
                 className="mt-auto w-full"
               >
                 <Download className="size-4" />
-                Testar grátis por {site.trialDays} dias
+                Testar grátis
               </CtaLink>
             </article>
           ))}

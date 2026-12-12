@@ -23,7 +23,7 @@ export function Hero() {
         </p>
         <div className="hero-in mt-9 flex flex-col items-center gap-4 [animation-delay:240ms]">
           <CtaLink href={site.downloadUrl} size="lg">
-            Testar grátis por {site.trialDays} dias
+            Testar grátis
             <Download className="size-4" />
           </CtaLink>
           <p className="text-sm text-muted-foreground">
