@@ -9,7 +9,7 @@ export const site = {
   name: "Tuco Sync",
   /** Download público do instalador para macOS. Atualize este link a cada nova versão. */
   downloadUrl:
-    "https://github.com/Guilherme-Cunha-Silva/tucosync/releases/download/v1.0.0/Tuco.Sync.dmg",
+    "https://github.com/Guilherme-Cunha-Silva/tucosync/releases/latest/download/Tuco.Sync.dmg",
   /** Dias de teste gratuito antes da assinatura. Aparece nos botões, nos preços e no FAQ. */
   trialDays: 30,
   contactEmail: "tuco.sync@gmail.com",
