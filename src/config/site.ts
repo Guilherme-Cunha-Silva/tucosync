@@ -8,7 +8,8 @@ import demoGifAsset from "@/assets/tuco-sync-demo.gif.asset.json";
 export const site = {
   name: "Tuco Sync",
   /** Download público do instalador para macOS. Atualize este link a cada nova versão. */
-  downloadUrl: "https://github.com/Guilherme-Cunha-Silva/tucosync/releases/download/v1.0.0/Tuco.Sync.dmg",
+  downloadUrl:
+    "https://github.com/Guilherme-Cunha-Silva/tucosync/releases/download/v1.0.0/Tuco.Sync.dmg",
   /** Dias de teste gratuito antes da assinatura. Aparece nos botões, nos preços e no FAQ. */
   trialDays: 30,
   contactEmail: "tuco.sync@gmail.com",
@@ -36,6 +37,14 @@ export const annualPrice = monthlyPrice * annualBilledMonths;
 export function formatBRL(value: number) {
   return `R$ ${value.toFixed(2).replace(".", ",")}`;
 }
+
+/** Itens exibidos no card de preço. Edite aqui para mudar o que cada plano inclui. */
+export const planIncludes = [
+  "Sincronização automática de áudio e vídeo",
+  "Multicâmera e gravadores de áudio na mesma timeline",
+  "Proxies em H.264 e Apple ProRes Proxy",
+  "Arquivos originais preservados",
+];
 
 export const plans: Plan[] = [
   {

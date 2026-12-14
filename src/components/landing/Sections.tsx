@@ -1,27 +1,43 @@
-import { AudioWaveform, Check, MousePointerClick, Video, Workflow, Download, Settings2, ShieldAlert, Monitor, ArrowDown } from "lucide-react";
+import { Check, Download, Settings2, ShieldAlert, Monitor, ArrowDown } from "lucide-react";
 import proxyQueueAsset from "@/assets/tuco-sync-fila-proxies.webp.asset.json";
 import { site } from "@/config/site";
 
 const benefits = [
   {
-    icon: AudioWaveform,
     title: "Sincronização automática",
-    text: "O Tuco Sync alinha áudio e vídeo por você, sem precisar casar clipe por clipe.",
+    text: "Alinha áudio e vídeo por você, sem precisar casar clipe por clipe.",
   },
   {
-    icon: Video,
-    title: "Agilidade em projetos multicâmera",
-    text: "Várias câmeras e gravadores de áudio organizados na mesma timeline.",
+    title: "Multicâmera na mesma timeline",
+    text: "Várias câmeras e gravadores de áudio organizados juntos, prontos para o corte.",
   },
   {
-    icon: MousePointerClick,
-    title: "Menos trabalho manual",
-    text: "Troque a parte repetitiva do processo por poucos cliques.",
+    title: "Proxies em H.264",
+    text: "Versões leves para editar com fluidez e economizar espaço no disco.",
   },
   {
-    icon: Workflow,
-    title: "Fluxo de edição mais eficiente",
-    text: "Comece a edição com o material já sincronizado e pronto para o corte.",
+    title: "Apple ProRes Proxy",
+    text: "Um formato intraframe pensado para um fluxo de edição mais responsivo.",
+  },
+  {
+    title: "Fila de proxies com progresso",
+    text: "Acompanhe a geração de cada clipe, do começo ao fim, sem adivinhar.",
+  },
+  {
+    title: "Arquivos originais preservados",
+    text: "Os proxies são versões de trabalho. A mídia de origem continua intacta.",
+  },
+  {
+    title: "Pronto para Premiere Pro e DaVinci Resolve",
+    text: "Material preparado para seguir direto para a sua edição.",
+  },
+  {
+    title: "Feito para casamentos",
+    text: "Pensado a partir da rotina de videomakers que gravam cerimônia e festa.",
+  },
+  {
+    title: "Teste antes de assinar",
+    text: `Use o aplicativo gratuitamente por ${site.trialDays} dias antes de escolher um plano.`,
   },
 ];
 
@@ -29,22 +45,22 @@ export function Benefits() {
   return (
     <section id="recursos" className="border-t border-border px-5 py-24 md:py-32">
       <div className="mx-auto max-w-6xl">
-        <div className="reveal max-w-2xl">
+        <div className="reveal max-w-3xl">
           <p className="eyebrow">Recursos</p>
           <h2 className="mt-4 font-display text-4xl leading-tight font-bold tracking-tight text-balance md:text-5xl">
-            Menos tempo sincronizando. Mais tempo editando.
+            O que o Tuco Sync faz.
           </h2>
+          <p className="mt-4 text-lg text-muted-foreground">
+            Menos tempo sincronizando. Mais tempo editando.
+          </p>
         </div>
-        <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
-          {benefits.map(({ icon: Icon, title, text }, index) => (
-            <article key={title} className="reveal group bg-background p-7 transition-colors duration-300 hover:bg-surface">
-              <div className="flex items-center justify-between">
-                <span className="inline-flex size-11 items-center justify-center rounded-xl border border-border bg-card text-primary-glow transition-colors group-hover:border-primary/50">
-                  <Icon className="size-5" />
-                </span>
-                <span className="font-mono text-xs text-muted-foreground">0{index + 1}</span>
-              </div>
-              <h3 className="mt-8 font-display text-xl leading-snug font-semibold">{title}</h3>
+        <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+          {benefits.map(({ title, text }, index) => (
+            <article key={title} className="reveal bg-background p-7">
+              <span className="font-mono text-xs text-primary-glow">0{index + 1}</span>
+              <h3 className="mt-4 font-display text-xl leading-snug font-semibold text-balance">
+                {title}
+              </h3>
               <p className="mt-3 text-[0.95rem] leading-relaxed text-muted-foreground">{text}</p>
             </article>
           ))}
@@ -69,12 +85,26 @@ export function ProxyGeneration() {
           </p>
           <div className="mt-8 space-y-4">
             <div className="flex items-start gap-3">
-              <span className="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary-glow"><Check className="size-3.5" /></span>
-              <div><h3 className="font-semibold">H.264</h3><p className="mt-1 text-sm leading-relaxed text-muted-foreground">Uma opção prática para gerar arquivos proxy leves e economizar espaço.</p></div>
+              <span className="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary-glow">
+                <Check className="size-3.5" />
+              </span>
+              <div>
+                <h3 className="font-semibold">H.264</h3>
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                  Uma opção prática para gerar arquivos proxy leves e economizar espaço.
+                </p>
+              </div>
             </div>
             <div className="flex items-start gap-3">
-              <span className="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary-glow"><Check className="size-3.5" /></span>
-              <div><h3 className="font-semibold">Apple ProRes Proxy</h3><p className="mt-1 text-sm leading-relaxed text-muted-foreground">Um formato intraframe pensado para um fluxo de edição mais responsivo.</p></div>
+              <span className="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary-glow">
+                <Check className="size-3.5" />
+              </span>
+              <div>
+                <h3 className="font-semibold">Apple ProRes Proxy</h3>
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                  Um formato intraframe pensado para um fluxo de edição mais responsivo.
+                </p>
+              </div>
             </div>
           </div>
           <p className="mt-8 border-l-2 border-primary/60 pl-4 text-sm leading-relaxed text-muted-foreground">
@@ -84,9 +114,18 @@ export function ProxyGeneration() {
         <figure className="reveal relative mx-auto w-full max-w-lg">
           <div className="absolute -inset-8 rounded-full bg-primary/10 blur-3xl" />
           <div className="relative rounded-2xl border border-border bg-card p-1.5 shadow-(--shadow-glow)">
-            <img src={proxyQueueAsset.url} alt="Fila de Proxies do Tuco Sync codificando arquivos de câmera em 720p H.264, com o progresso de cada clipe" width={1144} height={1142} loading="lazy" className="h-auto w-full rounded-xl" />
+            <img
+              src={proxyQueueAsset.url}
+              alt="Fila de Proxies do Tuco Sync codificando arquivos de câmera em 720p H.264, com o progresso de cada clipe"
+              width={1144}
+              height={1142}
+              loading="lazy"
+              className="h-auto w-full rounded-xl"
+            />
           </div>
-          <figcaption className="eyebrow relative mt-5 text-center">Fila de proxies no aplicativo</figcaption>
+          <figcaption className="eyebrow relative mt-5 text-center">
+            Fila de proxies no aplicativo
+          </figcaption>
         </figure>
       </div>
     </section>
@@ -94,9 +133,18 @@ export function ProxyGeneration() {
 }
 
 const audiences = [
-  { title: "Videomakers de casamento", text: "Cerimônia, festa, várias câmeras e gravadores de áudio. Deixe a sincronização com o Tuco Sync e comece a edição mais cedo." },
-  { title: "Produtoras", text: "Eventos e gravações multicâmera chegam à edição já sincronizados, projeto após projeto." },
-  { title: "Editores profissionais", text: "Menos tempo alinhando clipes à mão, mais tempo dedicado ao corte, ao ritmo e à história." },
+  {
+    title: "Videomakers de casamento",
+    text: "Cerimônia, festa, várias câmeras e gravadores de áudio. Deixe a sincronização com o Tuco Sync e comece a edição mais cedo.",
+  },
+  {
+    title: "Produtoras",
+    text: "Eventos e gravações multicâmera chegam à edição já sincronizados, projeto após projeto.",
+  },
+  {
+    title: "Editores profissionais",
+    text: "Menos tempo alinhando clipes à mão, mais tempo dedicado ao corte, ao ritmo e à história.",
+  },
 ];
 
 export function Audience() {
@@ -105,19 +153,27 @@ export function Audience() {
       <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20">
         <div className="reveal lg:sticky lg:top-28 lg:self-start">
           <p className="eyebrow">Criado por videomakers</p>
-          <h2 className="mt-4 font-display text-4xl leading-tight font-bold tracking-tight text-balance md:text-5xl">Feito por quem vive a rotina dos casamentos.</h2>
+          <h2 className="mt-4 font-display text-4xl leading-tight font-bold tracking-tight text-balance md:text-5xl">
+            Feito por quem vive a rotina dos casamentos.
+          </h2>
           <p className="mt-5 max-w-md text-lg text-muted-foreground">
-            Somos videomakers de casamento e criamos o Tuco Sync para resolver uma etapa que também fazia parte da nossa própria rotina: organizar e sincronizar grandes volumes de áudio e vídeo.
+            Somos videomakers de casamento e criamos o Tuco Sync para resolver uma etapa que também
+            fazia parte da nossa própria rotina: organizar e sincronizar grandes volumes de áudio e
+            vídeo.
           </p>
           <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
-            O aplicativo está no início da sua jornada. Estamos usando o Tuco Sync nos nossos próprios trabalhos e evoluindo o produto a partir dessa experiência real.
+            O aplicativo está no início da sua jornada. Estamos usando o Tuco Sync nos nossos
+            próprios trabalhos e evoluindo o produto a partir dessa experiência real.
           </p>
         </div>
         <ul className="divide-y divide-border border-y border-border">
           {audiences.map(({ title, text }, index) => (
             <li key={title} className="reveal grid grid-cols-[auto_minmax(0,1fr)] gap-6 py-8">
               <span className="pt-1.5 font-mono text-xs text-primary-glow">0{index + 1}</span>
-              <div><h3 className="font-display text-2xl font-semibold">{title}</h3><p className="mt-2 leading-relaxed text-muted-foreground">{text}</p></div>
+              <div>
+                <h3 className="font-display text-2xl font-semibold">{title}</h3>
+                <p className="mt-2 leading-relaxed text-muted-foreground">{text}</p>
+              </div>
             </li>
           ))}
         </ul>
@@ -132,16 +188,32 @@ export function Demo() {
       <div className="mx-auto max-w-5xl">
         <div className="reveal text-center">
           <p className="eyebrow">Demonstração</p>
-          <h2 className="mt-4 font-display text-4xl leading-tight font-bold tracking-tight md:text-5xl">Veja o Tuco Sync em ação.</h2>
+          <h2 className="mt-4 font-display text-4xl leading-tight font-bold tracking-tight md:text-5xl">
+            Veja o Tuco Sync em ação.
+          </h2>
           <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
-            Do material bruto à timeline sincronizada: acompanhe o processo real, sem promessas artificiais de tempo economizado.
+            Do material bruto à timeline sincronizada: acompanhe o processo real, sem promessas
+            artificiais de tempo economizado.
           </p>
         </div>
         <div className="reveal relative isolate mt-12 aspect-video overflow-hidden rounded-2xl border border-border bg-card md:rounded-3xl">
           {site.demoVideoEmbedUrl ? (
-            <iframe src={site.demoVideoEmbedUrl} title="Demonstração do Tuco Sync" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen" className="size-full" />
+            <iframe
+              src={site.demoVideoEmbedUrl}
+              title="Demonstração do Tuco Sync"
+              loading="lazy"
+              allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen"
+              className="size-full"
+            />
           ) : (
-            <img src={site.demoGif.url} alt="Demonstração do Tuco Sync sincronizando quatro câmeras e duas trilhas de áudio na timeline" width={site.demoGif.width} height={site.demoGif.height} loading="lazy" className="size-full object-cover" />
+            <img
+              src={site.demoGif.url}
+              alt="Demonstração do Tuco Sync sincronizando quatro câmeras e duas trilhas de áudio na timeline"
+              width={site.demoGif.width}
+              height={site.demoGif.height}
+              loading="lazy"
+              className="size-full object-cover"
+            />
           )}
         </div>
       </div>
@@ -151,24 +223,46 @@ export function Demo() {
 
 export function InstallationGuide() {
   const steps = [
-    { icon: Download, title: "1. Baixe pelo site oficial", text: "Faça o download do instalador do Tuco Sync pelo botão desta página e abra o arquivo .dmg." },
-    { icon: Monitor, title: "2. Instale normalmente", text: "Arraste o Tuco Sync para a pasta Aplicativos. Depois, tente abrir o aplicativo uma primeira vez." },
-    { icon: Settings2, title: "3. Autorize em Privacidade e Segurança", text: "Se o macOS informar que não foi possível verificar o desenvolvedor, abra Ajustes do Sistema → Privacidade e Segurança e selecione Abrir Mesmo Assim para o Tuco Sync. Confirme em Abrir." },
+    {
+      icon: Download,
+      title: "1. Baixe pelo site oficial",
+      text: "Faça o download do instalador do Tuco Sync pelo botão desta página e abra o arquivo .dmg.",
+    },
+    {
+      icon: Monitor,
+      title: "2. Instale normalmente",
+      text: "Arraste o Tuco Sync para a pasta Aplicativos. Depois, tente abrir o aplicativo uma primeira vez.",
+    },
+    {
+      icon: Settings2,
+      title: "3. Autorize em Privacidade e Segurança",
+      text: "Se o macOS informar que não foi possível verificar o desenvolvedor, abra Ajustes do Sistema → Privacidade e Segurança e selecione Abrir Mesmo Assim para o Tuco Sync. Confirme em Abrir.",
+    },
   ];
   return (
     <section id="instalacao" className="border-t border-border bg-surface px-5 py-24 md:py-32">
       <div className="mx-auto max-w-6xl">
         <div className="reveal max-w-3xl">
           <p className="eyebrow">Instalação no Mac</p>
-          <h2 className="mt-4 font-display text-4xl leading-tight font-bold tracking-tight text-balance md:text-5xl">Uma autorização extra na primeira abertura.</h2>
+          <h2 className="mt-4 font-display text-4xl leading-tight font-bold tracking-tight text-balance md:text-5xl">
+            Uma autorização extra na primeira abertura.
+          </h2>
           <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-            O Tuco Sync ainda não possui assinatura de desenvolvedor e notarização da Apple. Por isso, o macOS pode exibir um aviso de segurança ao abrir o aplicativo pela primeira vez. Isso não é uma análise ou certificação da Apple: é uma etapa manual de autorização feita por você.
+            O Tuco Sync ainda não possui assinatura de desenvolvedor e notarização da Apple. Por
+            isso, o macOS pode exibir um aviso de segurança ao abrir o aplicativo pela primeira vez.
+            Isso não é uma análise ou certificação da Apple: é uma etapa manual de autorização feita
+            por você.
           </p>
         </div>
         <div className="mt-12 grid gap-4 md:grid-cols-3">
           {steps.map(({ icon: Icon, title, text }) => (
-            <article key={title} className="reveal rounded-2xl border border-border bg-background p-6">
-              <span className="inline-flex size-11 items-center justify-center rounded-xl border border-border bg-card text-primary-glow"><Icon className="size-5" /></span>
+            <article
+              key={title}
+              className="reveal rounded-2xl border border-border bg-background p-6"
+            >
+              <span className="inline-flex size-11 items-center justify-center rounded-xl border border-border bg-card text-primary-glow">
+                <Icon className="size-5" />
+              </span>
               <h3 className="mt-6 font-display text-lg font-semibold">{title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{text}</p>
             </article>
@@ -179,10 +273,18 @@ export function InstallationGuide() {
           <div>
             <p className="font-semibold">Importante: não desative a segurança do Mac.</p>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-              Autorize somente o Tuco Sync e baixe o instalador exclusivamente pelo nosso site ou repositório oficial. Se o macOS indicar que o aplicativo contém malware ou foi danificado, não ignore o alerta: interrompa a instalação e fale com o suporte.
+              Autorize somente o Tuco Sync e baixe o instalador exclusivamente pelo nosso site ou
+              repositório oficial. Se o macOS indicar que o aplicativo contém malware ou foi
+              danificado, não ignore o alerta: interrompa a instalação e fale com o suporte.
             </p>
-            <a href="https://support.apple.com/pt-br/102445" target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-primary-glow hover:underline">
-              Consulte as orientações oficiais da Apple <ArrowDown className="size-3 rotate-[-45deg]" />
+            <a
+              href="https://support.apple.com/pt-br/102445"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-primary-glow hover:underline"
+            >
+              Consulte as orientações oficiais da Apple{" "}
+              <ArrowDown className="size-3 rotate-[-45deg]" />
             </a>
           </div>
         </div>
