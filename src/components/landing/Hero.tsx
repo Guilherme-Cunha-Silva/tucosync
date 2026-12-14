@@ -6,7 +6,10 @@ import { WaveBands } from "./WaveBands";
 
 export function Hero() {
   return (
-    <section id="topo" className="relative isolate overflow-hidden px-5 pt-36 pb-20 md:pt-44 md:pb-28">
+    <section
+      id="topo"
+      className="relative isolate overflow-hidden px-5 pt-36 pb-20 md:pt-44 md:pb-28"
+    >
       <WaveBands />
       <div className="mx-auto max-w-4xl text-center">
         <p className="eyebrow hero-in">Sincronização de áudio e vídeo · Multicâmera</p>
@@ -20,9 +23,16 @@ export function Hero() {
           Sincronize áudio e vídeo automaticamente e gere proxies em H.264 ou Apple ProRes Proxy.
           Prepare seu material para seguir a edição no Premiere Pro ou DaVinci Resolve.
         </p>
-        <div className="hero-in mt-7 flex flex-wrap items-center justify-center gap-2 [animation-delay:200ms]" aria-label="Editores compatíveis">
-          <span className="rounded-full border border-border bg-card px-4 py-2 text-sm font-semibold">Adobe Premiere Pro</span>
-          <span className="rounded-full border border-border bg-card px-4 py-2 text-sm font-semibold">DaVinci Resolve</span>
+        <div
+          className="hero-in mt-7 flex flex-wrap items-center justify-center gap-2 [animation-delay:200ms]"
+          aria-label="Editores compatíveis"
+        >
+          <span className="rounded-full border border-border bg-card px-4 py-2 text-sm font-semibold">
+            Adobe Premiere Pro
+          </span>
+          <span className="rounded-full border border-border bg-card px-4 py-2 text-sm font-semibold">
+            DaVinci Resolve
+          </span>
         </div>
         <div className="hero-in mt-9 flex flex-col items-center gap-3 [animation-delay:240ms]">
           <CtaLink href={site.downloadUrl} size="lg">
@@ -33,7 +43,7 @@ export function Hero() {
             macOS · Apple Silicon. Windows em desenvolvimento.
           </p>
           <p className="text-xs text-muted-foreground">
-            Teste por 30 dias. Assinatura direto no aplicativo.
+            Teste por 30 dias. Assinatura pelo site, com a chave enviada por e-mail.
           </p>
         </div>
       </div>

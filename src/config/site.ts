@@ -26,12 +26,14 @@ export type Plan = {
   description: string;
   features: string[];
   cta: string;
+  checkoutUrl: string;
   downloadUrl: string;
   highlighted?: boolean;
 };
 
-export const monthlyPrice = 29.9;
+export const monthlyPrice = 19.9;
 export const annualBilledMonths = 11;
+export const singlePrice = 29.9;
 export const annualPrice = monthlyPrice * annualBilledMonths;
 
 export function formatBRL(value: number) {
@@ -53,7 +55,8 @@ export const plans: Plan[] = [
     period: "por mês",
     description: "Assinatura com cobrança mensal.",
     features: [],
-    cta: "Assinar no aplicativo",
+    cta: "Assinar agora",
+    checkoutUrl: "https://buy.stripe.com/dRmfZg83X8Sf4QV9Gxd7q00",
     downloadUrl: site.downloadUrl,
   },
   {
@@ -62,9 +65,20 @@ export const plans: Plan[] = [
     period: "por ano",
     description: `12 meses pelo valor de ${annualBilledMonths}.`,
     features: [],
-    cta: "Assinar no aplicativo",
+    cta: "Assinar agora",
+    checkoutUrl: "https://buy.stripe.com/6oU5kC3NHd8vbfjg4Vd7q01",
     downloadUrl: site.downloadUrl,
     highlighted: true,
+  },
+  {
+    name: "Avulso",
+    price: formatBRL(singlePrice),
+    period: "pagamento único",
+    description: "Compra avulsa, sem assinatura.",
+    features: [],
+    cta: "Comprar agora",
+    checkoutUrl: "https://buy.stripe.com/5kQcN41Fz6K72IN7ypd7q02",
+    downloadUrl: site.downloadUrl,
   },
 ];
 
@@ -100,7 +114,7 @@ export const faqs = [
   },
   {
     question: "Como funciona a licença?",
-    answer: `Depois dos ${site.trialDays} dias gratuitos, a licença é por assinatura. No plano mensal, a cobrança é de ${formatBRL(monthlyPrice)} por mês. No plano anual, você paga o valor de ${annualBilledMonths} meses: ${formatBRL(annualPrice)} por ano.`,
+    answer: `Depois dos ${site.trialDays} dias gratuitos, você escolhe um plano no site: mensal por ${formatBRL(monthlyPrice)} ao mês, anual por ${formatBRL(annualPrice)} ao ano (12 meses pelo valor de ${annualBilledMonths}) ou avulso por ${formatBRL(singlePrice)} em pagamento único. Após a compra, sua chave de licença aparece na página de confirmação e também é enviada para o seu e-mail.`,
   },
   {
     question: "Como obter suporte?",

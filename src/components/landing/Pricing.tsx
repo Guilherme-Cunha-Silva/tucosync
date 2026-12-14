@@ -5,10 +5,11 @@ import { annualBilledMonths, plans, planIncludes, site } from "@/config/site";
 import { CtaLink } from "./CtaLink";
 
 const monthsFree = 12 - annualBilledMonths;
+const options = ["Mensal", "Anual", "Avulso"] as const;
 
 export function Pricing() {
-  const [annual, setAnnual] = useState(true);
-  const plan = plans.find((item) => item.name === (annual ? "Anual" : "Mensal"));
+  const [selected, setSelected] = useState<(typeof options)[number]>("Anual");
+  const plan = plans.find((item) => item.name === selected);
   if (!plan) throw new Error("Plano não encontrado em src/config/site.ts");
 
   return (
@@ -20,41 +21,39 @@ export function Pricing() {
             Assine do jeito que for melhor para você.
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-lg text-muted-foreground">
-            Comece com {site.trialDays} dias gratuitos e assine diretamente dentro do aplicativo.
+            Comece com {site.trialDays} dias gratuitos. Depois, escolha seu plano e pague com
+            segurança pelo site.
           </p>
         </div>
 
         <article className="reveal mx-auto mt-14 max-w-lg rounded-2xl border border-primary/60 bg-background p-8 shadow-(--shadow-glow) md:p-10">
-          <p className="eyebrow">Assinatura</p>
+          <p className="eyebrow">Plano</p>
 
-          <div className="mt-5 flex items-center gap-3">
+          <div className="mt-5 flex flex-wrap items-center gap-3">
             <div
               role="radiogroup"
-              aria-label="Período de cobrança"
+              aria-label="Tipo de plano"
               className="inline-flex rounded-full border border-border bg-card p-1"
             >
-              {[
-                { label: "Mensal", value: false },
-                { label: "Anual", value: true },
-              ].map((option) => (
+              {options.map((label) => (
                 <button
-                  key={option.label}
+                  key={label}
                   type="button"
                   role="radio"
-                  aria-checked={annual === option.value}
-                  onClick={() => setAnnual(option.value)}
+                  aria-checked={selected === label}
+                  onClick={() => setSelected(label)}
                   className={cn(
                     "rounded-full px-4 py-1.5 text-sm font-medium transition-colors",
-                    annual === option.value
+                    selected === label
                       ? "bg-primary text-primary-foreground"
                       : "text-muted-foreground hover:text-foreground",
                   )}
                 >
-                  {option.label}
+                  {label}
                 </button>
               ))}
             </div>
-            {annual && (
+            {selected === "Anual" && (
               <span className="rounded-full bg-primary/15 px-3 py-1 text-xs font-semibold text-primary-glow">
                 Economize {monthsFree} {monthsFree === 1 ? "mês" : "meses"}
               </span>
@@ -63,9 +62,9 @@ export function Pricing() {
 
           <p className="mt-8 font-display text-6xl font-bold tracking-tight">{plan.price}</p>
           <p className="mt-2 text-muted-foreground">
-            {annual
-              ? `${plan.period}, cobrado uma vez por ano.`
-              : `${plan.period}, cobrado todo mês.`}
+            {selected === "Anual" && `${plan.period}, cobrado uma vez por ano.`}
+            {selected === "Mensal" && `${plan.period}, cobrado todo mês.`}
+            {selected === "Avulso" && "Pagamento único, sem renovação."}
           </p>
           <p className="mt-4 text-muted-foreground">{plan.description}</p>
 
@@ -78,12 +77,15 @@ export function Pricing() {
             ))}
           </ul>
 
-          <CtaLink href={plan.downloadUrl} className="mt-10 w-full" size="lg">
+          <CtaLink href={plan.checkoutUrl} className="mt-10 w-full" size="lg">
+            {plan.cta}
+          </CtaLink>
+          <CtaLink href={site.downloadUrl} variant="outline" className="mt-3 w-full">
             <Download className="size-4" />
-            Testar grátis
+            Testar grátis por {site.trialDays} dias
           </CtaLink>
           <p className="mt-4 text-center text-xs text-muted-foreground">
-            Assinatura direto no aplicativo.
+            Pagamento seguro pelo site. A chave chega por e-mail.
           </p>
         </article>
       </div>
