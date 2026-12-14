@@ -42,9 +42,7 @@ export function Hero() {
           <p className="text-sm text-muted-foreground">
             macOS · Apple Silicon. Windows em desenvolvimento.
           </p>
-          <p className="text-xs text-muted-foreground">
-            Teste por 30 dias. Assinatura pelo site, com a chave enviada por e-mail.
-          </p>
+          <p className="text-xs text-muted-foreground">Teste por 30 dias. Assinatura pelo site.</p>
         </div>
       </div>
       <figure className="hero-in mx-auto mt-16 max-w-6xl [animation-delay:360ms] md:mt-20">
