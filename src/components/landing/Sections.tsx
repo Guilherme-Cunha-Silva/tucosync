@@ -32,8 +32,8 @@ const benefits = [
     text: "Material preparado para seguir direto para a sua edição.",
   },
   {
-    title: "Feito para casamentos",
-    text: "Pensado a partir da rotina de videomakers que gravam cerimônia e festa.",
+    title: "Para qualquer projeto multicâmera",
+    text: "Eventos, shows, entrevistas ou gravações com várias câmeras e gravadores de áudio.",
   },
   {
     title: "Teste antes de assinar",
@@ -152,14 +152,13 @@ export function Audience() {
     <section id="produto" className="border-t border-border bg-surface px-5 py-24 md:py-32">
       <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20">
         <div className="reveal lg:sticky lg:top-28 lg:self-start">
-          <p className="eyebrow">Criado por videomakers</p>
+          <p className="eyebrow">Quem criou</p>
           <h2 className="mt-4 font-display text-4xl leading-tight font-bold tracking-tight text-balance md:text-5xl">
-            Feito por quem vive a rotina dos casamentos.
+            Criado por um videomaker de casamento.
           </h2>
           <p className="mt-5 max-w-md text-lg text-muted-foreground">
-            Somos videomakers de casamento e criamos o Tuco Sync para resolver uma etapa que também
-            fazia parte da nossa própria rotina: organizar e sincronizar grandes volumes de áudio e
-            vídeo.
+            Sou videomaker de casamento e criei o Tuco Sync para resolver uma etapa que também fazia
+            parte da nossa própria rotina: organizar e sincronizar grandes volumes de áudio e vídeo.
           </p>
           <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
             O aplicativo está no início da sua jornada. Estamos usando o Tuco Sync nos nossos

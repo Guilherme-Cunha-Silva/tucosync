@@ -2,15 +2,21 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Faq } from "@/components/landing/Faq";
 import { Hero } from "@/components/landing/Hero";
 import { Pricing } from "@/components/landing/Pricing";
-import { Audience, Benefits, Demo, InstallationGuide, ProxyGeneration } from "@/components/landing/Sections";
+import {
+  Audience,
+  Benefits,
+  Demo,
+  InstallationGuide,
+  ProxyGeneration,
+} from "@/components/landing/Sections";
 import { FinalCta, SiteFooter } from "@/components/landing/SiteFooter";
 import { SiteHeader } from "@/components/landing/SiteHeader";
 
-const title = "Tuco Sync — Sincronizar áudio e vídeo de casamento, multicâmera e proxies";
+const title = "Tuco Sync — Sincronização multicâmera e proxies para Premiere Pro e DaVinci Resolve";
 const description =
-  "Sincronize áudio e vídeo de casamento e projetos multicâmera. Gere proxies H.264 e ProRes Proxy para fluxos de edição no Premiere Pro e DaVinci Resolve. 30 dias grátis no macOS.";
+  "Sincronize áudio e vídeo de projetos multicâmera e gere proxies H.264 e ProRes Proxy para edição no Premiere Pro e DaVinci Resolve. Criado por um videomaker de casamento. 30 dias grátis no macOS.";
 const keywords =
-  "sincronizar áudio e vídeo casamento, sincronização multicâmera, sincronizar câmeras e gravadores, proxy ProRes Premiere, proxy H.264, DaVinci Resolve, Adobe Premiere Pro, Tuco Sync";
+  "sincronização multicâmera, sincronizar áudio e vídeo, sincronizar câmeras e gravadores, proxy ProRes Premiere, proxy H.264, DaVinci Resolve, Adobe Premiere Pro, Tuco Sync";
 
 export const Route = createFileRoute("/")({
   head: () => ({
