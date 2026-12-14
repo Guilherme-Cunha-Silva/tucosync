@@ -39,6 +39,8 @@
   --color-primary-glow: var(--primary-glow);
   --color-track-video: var(--track-video);
   --color-track-audio: var(--track-audio);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);
@@ -81,6 +83,9 @@
   --primary-glow: oklch(0.78 0.14 295);
   --track-video: oklch(0.6 0.19 262);
   --track-audio: oklch(0.72 0.17 155);
+  /* Emerald: success confirmations only (purchase page). */
+  --success: oklch(0.73 0.17 156);
+  --success-foreground: oklch(0.16 0.03 156);
   --secondary: oklch(0.965 0.005 275);
   --secondary-foreground: oklch(0.15 0.012 275);
   --muted: oklch(0.23 0.014 275);

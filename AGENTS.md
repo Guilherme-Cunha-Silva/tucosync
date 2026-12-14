@@ -35,3 +35,5 @@ use the editor.
 - Scroll reveals use the CSS-only `.reveal` class (scroll timeline), not JS observers. Why: content stays visible without JS and during SSR.
 - The annual plan price is derived in `src/config/site.ts` from the monthly price times the billed months, never typed separately. Why: prices on cards and in the FAQ stay consistent when the owner changes the monthly value.
 - The free-trial length is `site.trialDays` in `src/config/site.ts`; the support lines beside buttons, pricing copy and FAQ interpolate it; button labels stay "Testar grátis" without the number. Why: one edit changes the trial everywhere.
+- The purchase confirmation page is `src/routes/obrigado.tsx`; fetching and retrying the license key, plan names and expiry formatting live in `src/lib/license.ts`. Why: the retry rule is tested without rendering the page.
+- The `success` (emerald) token is only for success confirmations; violet stays the single accent everywhere else. Why: owner's choice for the purchase page.
