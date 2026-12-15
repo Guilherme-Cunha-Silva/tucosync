@@ -31,9 +31,9 @@ export type Plan = {
   highlighted?: boolean;
 };
 
-export const monthlyPrice = 19.9;
+export const monthlyPrice = 29.9;
 export const annualBilledMonths = 11;
-export const singlePrice = 29.9;
+export const singlePrice = 34.9;
 export const annualPrice = monthlyPrice * annualBilledMonths;
 
 export function formatBRL(value: number) {
