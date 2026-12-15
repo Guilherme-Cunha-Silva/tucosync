@@ -20,6 +20,7 @@ const keywords =
   "sincronização multicâmera, sincronizar áudio e vídeo, sincronizar câmeras e gravadores, proxy ProRes Premiere, proxy H.264, DaVinci Resolve, Adobe Premiere Pro, Final Cut, Tuco Sync";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title },

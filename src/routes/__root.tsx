@@ -74,6 +74,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  staticData: { sitemap: false },
   head: () => ({
     // Each content route, / included, must still set its own head(). Never add og:image or
     // twitter:image here: every page without its own would inherit the root's preview image.
@@ -86,6 +87,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content: "Sincronização automática de áudio e vídeo para videomakers.",
       },
       { name: "author", content: "Tuco Sync" },
+      {
+        name: "google-site-verification",
+        content: "piOr9bglzP7wyto6xBRfm7t-VFM3AInWZkhM48OWBAU",
+      },
       { property: "og:title", content: "Tuco Sync" },
       {
         property: "og:description",

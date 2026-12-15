@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { PurchaseConfirmation } from "@/components/landing/PurchaseConfirmation";
 
 export const Route = createFileRoute("/obrigado")({
+  staticData: { sitemap: false },
   validateSearch: (search: Record<string, unknown>) => {
     const sessionId = search["session_id"];
     return {
