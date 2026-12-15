@@ -28,7 +28,7 @@ const benefits = [
     text: "Os proxies são versões de trabalho. A mídia de origem continua intacta.",
   },
   {
-    title: "Pronto para Premiere Pro e DaVinci Resolve",
+    title: "Pronto para Premiere Pro, DaVinci Resolve e Final Cut",
     text: "Material preparado para seguir direto para a sua edição.",
   },
   {

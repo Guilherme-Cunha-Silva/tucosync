@@ -21,7 +21,7 @@ export function Hero() {
         </h1>
         <p className="hero-in mx-auto mt-6 max-w-2xl text-lg text-pretty text-muted-foreground [animation-delay:160ms] md:text-xl">
           Sincronize áudio e vídeo automaticamente e gere proxies em H.264 ou Apple ProRes Proxy.
-          Prepare seu material para seguir a edição no Premiere Pro ou DaVinci Resolve.
+          Prepare seu material para seguir a edição no Premiere Pro, DaVinci Resolve ou Final Cut.
         </p>
         <div
           className="hero-in mt-7 flex flex-wrap items-center justify-center gap-2 [animation-delay:200ms]"
@@ -32,6 +32,9 @@ export function Hero() {
           </span>
           <span className="rounded-full border border-border bg-card px-4 py-2 text-sm font-semibold">
             DaVinci Resolve
+          </span>
+          <span className="rounded-full border border-border bg-card px-4 py-2 text-sm font-semibold">
+            Final Cut
           </span>
         </div>
         <div className="hero-in mt-9 flex flex-col items-center gap-3 [animation-delay:240ms]">

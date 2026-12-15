@@ -86,7 +86,7 @@ export const faqs = [
   {
     question: "Com quais editores posso trabalhar?",
     answer:
-      "O Tuco Sync foi desenvolvido para preparar projetos que seguem para edição no Adobe Premiere Pro e no DaVinci Resolve. Ele organiza a sincronização e a geração de proxies para dar continuidade ao seu fluxo de pós-produção.",
+      "O Tuco Sync foi desenvolvido para preparar projetos que seguem para edição no Adobe Premiere Pro, no DaVinci Resolve e no Final Cut. Ele organiza a sincronização e a geração de proxies para dar continuidade ao seu fluxo de pós-produção.",
   },
   {
     question: "Quais formatos de proxy estão disponíveis?",

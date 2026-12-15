@@ -12,11 +12,12 @@ import {
 import { FinalCta, SiteFooter } from "@/components/landing/SiteFooter";
 import { SiteHeader } from "@/components/landing/SiteHeader";
 
-const title = "Tuco Sync — Sincronização multicâmera e proxies para Premiere Pro e DaVinci Resolve";
+const title =
+  "Tuco Sync — Sincronização multicâmera e proxies para Premiere Pro, DaVinci Resolve e Final Cut";
 const description =
-  "Sincronize áudio e vídeo de projetos multicâmera e gere proxies H.264 e ProRes Proxy para edição no Premiere Pro e DaVinci Resolve. Criado por um videomaker de casamento. 30 dias grátis no macOS.";
+  "Sincronize áudio e vídeo de projetos multicâmera e gere proxies H.264 e ProRes Proxy para edição no Premiere Pro, DaVinci Resolve e Final Cut. Criado por um videomaker de casamento. 30 dias grátis no macOS.";
 const keywords =
-  "sincronização multicâmera, sincronizar áudio e vídeo, sincronizar câmeras e gravadores, proxy ProRes Premiere, proxy H.264, DaVinci Resolve, Adobe Premiere Pro, Tuco Sync";
+  "sincronização multicâmera, sincronizar áudio e vídeo, sincronizar câmeras e gravadores, proxy ProRes Premiere, proxy H.264, DaVinci Resolve, Adobe Premiere Pro, Final Cut, Tuco Sync";
 
 export const Route = createFileRoute("/")({
   head: () => ({
