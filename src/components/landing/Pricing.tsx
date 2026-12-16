@@ -8,7 +8,8 @@ import { useLanguage } from "@/lib/i18n";
 const monthsFree = 12 - annualBilledMonths;
 const options = ["Mensal", "Anual", "Avulso"] as const;
 
-export function Pricing() {\n  const { tr, language } = useLanguage();
+export function Pricing() {
+  const { tr, language } = useLanguage();
   const [selected, setSelected] = useState<(typeof options)[number]>("Anual");
   const plan = plans.find((item) => item.name === selected);
   if (!plan) throw new Error("Plano não encontrado em src/config/site.ts");
