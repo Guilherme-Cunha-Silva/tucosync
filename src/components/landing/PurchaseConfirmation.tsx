@@ -148,7 +148,7 @@ export function PurchaseConfirmation({ sessionId }: { sessionId: string | undefi
               <dl className="mt-6 grid gap-4 sm:grid-cols-2">
                 <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
                   <dt className="text-xs uppercase tracking-[0.18em] text-white/50">{tr("Plano")}</dt>
-                  <dd className="mt-2 font-display text-xl font-semibold">{language === "en" ? ({ monthly: "Monthly", annual: "Annual", one_time: "One-time" }[state.license.plan.toLowerCase()] ?? state.license.plan) : state.license.plan}</dd>
+                  <dd className="mt-2 font-display text-xl font-semibold">{language === "en" ? ({ monthly: "Monthly", mensal: "Monthly", annual: "Annual", anual: "Annual", one_time: "One-time", single: "One-time", avulso: "One-time" }[state.license.plan.toLowerCase()] ?? state.license.plan) : state.license.plan}</dd>
                 </div>
                 <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
                   <dt className="text-xs uppercase tracking-[0.18em] text-white/50">{tr("Validade")}</dt>
