@@ -20,8 +20,10 @@ type Props = {
 
 /** Botão de ação para navegação interna ou links externos. */
 export function CtaLink({ href, children, variant = "primary", size = "md", className }: Props) {
+  const { language } = useLanguage();
   return (
     <a
+      onClick={() => { if (href.includes("buy.stripe.com")) sessionStorage.setItem("tuco-checkout-language", language); }}
       {...linkProps(href)}
       className={cn(
         "inline-flex items-center justify-center gap-2 rounded-full font-medium transition-all duration-200 hover:-translate-y-0.5 focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-hidden",
