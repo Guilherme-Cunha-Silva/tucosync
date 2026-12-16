@@ -37,3 +37,4 @@ use the editor.
 - The free-trial length is `site.trialDays` in `src/config/site.ts`; the support lines beside buttons, pricing copy and FAQ interpolate it; button labels stay "Testar grátis" without the number. Why: one edit changes the trial everywhere.
 - The purchase confirmation page is `src/routes/obrigado.tsx`; fetching and retrying the license key, plan names and expiry formatting live in `src/lib/license.ts`. Why: the retry rule is tested without rendering the page.
 - The `success` (emerald) token is only for success confirmations; violet stays the single accent everywhere else. Why: owner's choice for the purchase page.
+- Sitemap URLs are derived from explicit `staticData.sitemap` decisions through `src/lib/sitemap.ts`; purchase confirmation is excluded. Why: new routes must declare discoverability without exposing checkout pages.
