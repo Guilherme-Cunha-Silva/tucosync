@@ -13,6 +13,8 @@ export function Pricing() {
   const [selected, setSelected] = useState<(typeof options)[number]>("Anual");
   const plan = plans.find((item) => item.name === selected);
   if (!plan) throw new Error("Plano não encontrado em src/config/site.ts");
+  const numericPrice = Number(plan.price.replace(/[^0-9,]/g, "").replace(",", "."));
+  const displayPrice = language === "en" ? new Intl.NumberFormat("en-US", { style: "currency", currency: "BRL" }).format(numericPrice) : plan.price;
 
   return (
     <section id="precos" className="border-t border-border bg-surface px-5 py-24 md:py-32">
@@ -61,7 +63,7 @@ export function Pricing() {
             )}
           </div>
 
-          <p className="mt-8 font-display text-6xl font-bold tracking-tight">{plan.price}</p>
+          <p className="mt-8 font-display text-6xl font-bold tracking-tight">{displayPrice}</p>
           {language === "en" && <p className="mt-1 text-xs text-muted-foreground">Prices shown in Brazilian reais (BRL).</p>}
           <p className="mt-2 text-muted-foreground">
             {selected === "Anual" && `${tr(plan.period)}, ${tr("cobrado uma vez por ano.")}`}
