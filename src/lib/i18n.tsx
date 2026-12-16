@@ -100,6 +100,14 @@ const translations: Record<string, string> = {
   "Sim. Você pode testar o Tuco Sync gratuitamente por 30 dias antes de assinar.":"Yes. You can try Tuco Sync free for 30 days before subscribing.",
   "Depois dos 30 dias gratuitos, você escolhe um plano no site: mensal por R$ 29,90 ao mês, anual por R$ 328,90 ao ano (12 meses pelo valor de 11) ou avulso por R$ 34,90 em pagamento único. Após a compra, sua chave de licença aparece na página de confirmação e também é enviada para o seu e-mail.":"After your 30-day free trial, choose a plan on our website: monthly for R$ 29.90, annual for R$ 328.90 (12 months for the price of 11), or a one-time purchase for R$ 34.90. After purchase, your license key appears on the confirmation page and is also sent to your email.",
   "Fale com a nossa equipe pelo e-mail tuco.sync@gmail.com.":"Contact our team at tuco.sync@gmail.com.",
+  "Compra avulsa, sem assinatura.": "One-time purchase, no subscription.",
+  "Use o aplicativo gratuitamente por {days} dias antes de escolher um plano.": "Use the app free for {days} days before choosing a plan.",
+  "Várias câmeras e gravadores de áudio organizados juntos, prontos para o corte.": "Multiple cameras and audio recorders organized together, ready for editing.",
+  "Versões leves para editar com fluidez e economizar espaço no disco.": "Lightweight files for smoother editing and less disk space usage.",
+  "Acompanhe a geração de cada clipe, do começo ao fim, sem adivinhar.": "Track each clip's proxy generation from start to finish.",
+  "Os proxies são versões de trabalho. A mídia de origem continua intacta.": "Proxies are working copies. Your original media remains untouched.",
+  "Material preparado para seguir direto para a sua edição.": "Media prepared to move straight into your editing workflow.",
+  "Eventos, shows, entrevistas ou gravações com várias câmeras e gravadores de áudio.": "Events, concerts, interviews, or recordings with multiple cameras and audio recorders.",
 };
 
 type LanguageContextValue = { language: Language; setLanguage: (language: Language) => void; tr: (text: string) => string };
