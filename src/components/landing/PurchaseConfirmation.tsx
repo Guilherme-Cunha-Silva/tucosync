@@ -27,6 +27,12 @@ export function PurchaseConfirmation({ sessionId }: { sessionId: string | undefi
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
+    const checkoutLanguage = sessionStorage.getItem("tuco-checkout-language");
+    if (checkoutLanguage === "en") setLanguage("en");
+    sessionStorage.removeItem("tuco-checkout-language");
+  }, [setLanguage]);
+
+  useEffect(() => {
     if (!sessionId) {
       setState({ status: "timeout" });
       return;
@@ -94,6 +100,7 @@ export function PurchaseConfirmation({ sessionId }: { sessionId: string | undefi
             <span className="text-[#9478FF]">TUCO</span> Sync
           </span>
         </a>
+        <span className="text-xs font-semibold tracking-wide text-white/60">{language === "en" ? "ENGLISH" : "PORTUGUÊS"}</span>
       </header>
 
       <main className="relative mx-auto max-w-2xl px-5 pb-20 pt-6 md:pt-12">
@@ -101,7 +108,7 @@ export function PurchaseConfirmation({ sessionId }: { sessionId: string | undefi
           <section className="rounded-3xl border border-white/10 bg-white/[0.04] p-8 text-center shadow-[0_30px_80px_-30px_rgba(112,76,250,0.45)] backdrop-blur-xl md:p-12">
             <Loader2 className="mx-auto size-10 animate-spin text-[#9478FF]" aria-hidden />
             <h1 className="mt-6 font-display text-2xl font-bold tracking-tight md:text-3xl">
-              Confirmando seu pagamento e gerando sua chave...
+              {tr("Confirmando seu pagamento e gerando sua chave...")}
             </h1>
             <p className="mt-3 text-sm text-white/60">{tr("Isso leva só alguns segundos.")}</p>
           </section>
@@ -114,12 +121,12 @@ export function PurchaseConfirmation({ sessionId }: { sessionId: string | undefi
                 <Check className="size-6" aria-hidden />
               </span>
               <h1 className="mt-6 font-display text-3xl font-bold tracking-tight md:text-4xl">
-                Obrigado pela sua compra!
+                {tr("Obrigado pela sua compra!")}
               </h1>
 
               <div className="mt-8 rounded-2xl border border-[#704CFA]/50 bg-[#704CFA]/10 p-5">
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#9478FF]">
-                  Sua chave de licença
+                  {tr("Sua chave de licença")}
                 </p>
                 <p className="mt-3 break-all rounded-xl bg-black/40 px-4 py-4 font-mono text-lg tracking-wider text-white md:text-xl">
                   {state.license.license_key}
@@ -157,8 +164,7 @@ export function PurchaseConfirmation({ sessionId }: { sessionId: string | undefi
                   <strong className="font-semibold text-[#26C77D]">
                     {tr("Também enviamos esta chave para o seu e-mail.")}
                   </strong>{" "}
-                  Caso não encontre na caixa de entrada, confira sua pasta de Spam ou Lixo
-                  Eletrônico.
+                  {tr("Caso não encontre na caixa de entrada, confira sua pasta de Spam ou Lixo Eletrônico.")}
                 </p>
               </div>
             </section>
@@ -189,18 +195,17 @@ export function PurchaseConfirmation({ sessionId }: { sessionId: string | undefi
               <AlertTriangle className="size-6" aria-hidden />
             </span>
             <h1 className="mt-6 font-display text-2xl font-bold tracking-tight md:text-3xl">
-              Seu pagamento está sendo processado.
+              {tr("Seu pagamento está sendo processado.")}
             </h1>
             <p className="mx-auto mt-4 max-w-md leading-relaxed text-white/70">
-              Assim que for confirmado, a chave de licença será enviada para o seu e-mail
-              cadastrado. Caso não encontre, confira sua pasta de Spam ou Lixo Eletrônico.
+              {tr("Assim que for confirmado, a chave de licença será enviada para o seu e-mail cadastrado. Caso não encontre, confira sua pasta de Spam ou Lixo Eletrônico.")}
             </p>
             <button
               type="button"
               onClick={() => setAttemptRun((value) => value + 1)}
               className="mt-8 inline-flex items-center justify-center rounded-full bg-[#704CFA] px-7 py-3.5 text-base font-semibold text-white shadow-[0_10px_40px_-10px_#704CFA] transition-colors hover:bg-[#9478FF]"
             >
-              Tentar novamente
+              {tr("Tentar novamente")}
             </button>
           </section>
         )}
