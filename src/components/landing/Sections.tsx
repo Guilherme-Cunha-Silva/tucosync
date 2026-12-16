@@ -222,7 +222,7 @@ export function Demo() {
 }
 
 export function InstallationGuide() {
-  const { tr } = useLanguage();
+  const { tr, language } = useLanguage();
   const steps = [
     {
       icon: Download,
@@ -274,7 +274,7 @@ export function InstallationGuide() {
               {tr("Autorize somente o Tuco Sync e baixe o instalador exclusivamente pelo nosso site ou repositório oficial. Se o macOS indicar que o aplicativo contém malware ou foi danificado, não ignore o alerta: interrompa a instalação e fale com o suporte.")}
             </p>
             <a
-              href="https://support.apple.com/pt-br/102445"
+              href={language === "en" ? "https://support.apple.com/en-us/102445" : "https://support.apple.com/pt-br/102445"}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-primary-glow hover:underline"
