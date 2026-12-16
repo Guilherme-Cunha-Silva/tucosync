@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { AlertTriangle, Check, Copy, Loader2, Mail } from "lucide-react";
 import iconAsset from "@/assets/tuco-sync-icon.png.asset.json";
 import { getLicenseBySession, type LicenseReady } from "@/lib/license";
+import { useLanguage } from "@/lib/i18n";
 
 const MAX_ATTEMPTS = 10;
 const RETRY_DELAY_MS = 2000;
@@ -9,9 +10,9 @@ const RETRY_DELAY_MS = 2000;
 type State =
   { status: "loading" } | { status: "ready"; license: LicenseReady } | { status: "timeout" };
 
-function formatExpiry(expiresAt: string | null) {
-  if (!expiresAt) return "Sem expiração";
-  return new Date(expiresAt).toLocaleDateString("pt-BR", {
+function formatExpiry(expiresAt: string | null, language: "pt" | "en") {
+  if (!expiresAt) return language === "en" ? "No expiration" : "Sem expiração";
+  return new Date(expiresAt).toLocaleDateString(language === "en" ? "en-US" : "pt-BR", {
     day: "2-digit",
     month: "long",
     year: "numeric",
@@ -20,6 +21,7 @@ function formatExpiry(expiresAt: string | null) {
 }
 
 export function PurchaseConfirmation({ sessionId }: { sessionId: string | undefined }) {
+  const { language, setLanguage, tr } = useLanguage();
   const [state, setState] = useState<State>({ status: "loading" });
   const [attemptRun, setAttemptRun] = useState(0);
   const [copied, setCopied] = useState(false);
@@ -101,7 +103,7 @@ export function PurchaseConfirmation({ sessionId }: { sessionId: string | undefi
             <h1 className="mt-6 font-display text-2xl font-bold tracking-tight md:text-3xl">
               Confirmando seu pagamento e gerando sua chave...
             </h1>
-            <p className="mt-3 text-sm text-white/60">Isso leva só alguns segundos.</p>
+            <p className="mt-3 text-sm text-white/60">{tr("Isso leva só alguns segundos.")}</p>
           </section>
         )}
 
@@ -132,19 +134,19 @@ export function PurchaseConfirmation({ sessionId }: { sessionId: string | undefi
                   ) : (
                     <Copy className="size-5" aria-hidden />
                   )}
-                  {copied ? "Chave copiada!" : "Copiar chave"}
+                  {copied ? tr("Chave copiada!") : tr("Copiar chave")}
                 </button>
               </div>
 
               <dl className="mt-6 grid gap-4 sm:grid-cols-2">
                 <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-                  <dt className="text-xs uppercase tracking-[0.18em] text-white/50">Plano</dt>
+                  <dt className="text-xs uppercase tracking-[0.18em] text-white/50">{tr("Plano")}</dt>
                   <dd className="mt-2 font-display text-xl font-semibold">{state.license.plan}</dd>
                 </div>
                 <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-                  <dt className="text-xs uppercase tracking-[0.18em] text-white/50">Validade</dt>
+                  <dt className="text-xs uppercase tracking-[0.18em] text-white/50">{tr("Validade")}</dt>
                   <dd className="mt-2 font-display text-xl font-semibold capitalize">
-                    {formatExpiry(state.license.expires_at)}
+                    {formatExpiry(state.license.expires_at, language)}
                   </dd>
                 </div>
               </dl>
@@ -153,7 +155,7 @@ export function PurchaseConfirmation({ sessionId }: { sessionId: string | undefi
                 <Mail className="mt-0.5 size-5 shrink-0 text-[#26C77D]" aria-hidden />
                 <p className="text-sm leading-relaxed text-white/90">
                   <strong className="font-semibold text-[#26C77D]">
-                    Também enviamos esta chave para o seu e-mail.
+                    {tr("Também enviamos esta chave para o seu e-mail.")}
                   </strong>{" "}
                   Caso não encontre na caixa de entrada, confira sua pasta de Spam ou Lixo
                   Eletrônico.
@@ -162,12 +164,12 @@ export function PurchaseConfirmation({ sessionId }: { sessionId: string | undefi
             </section>
 
             <section className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-xl md:p-10">
-              <h2 className="font-display text-xl font-semibold">Como ativar no Mac</h2>
+              <h2 className="font-display text-xl font-semibold">{tr("Como ativar no Mac")}</h2>
               <ol className="mt-6 space-y-5">
                 {[
-                  "Abra o TUCO Sync no seu Mac e clique em Ativar Chave (ou Configurações).",
-                  "Cole a chave acima e clique em Ativar.",
-                  "Pronto! Sua licença será vinculada ao seu Mac.",
+                  tr("Abra o TUCO Sync no seu Mac e clique em Ativar Chave (ou Configurações)."),
+                  tr("Cole a chave acima e clique em Ativar."),
+                  tr("Pronto! Sua licença será vinculada ao seu Mac."),
                 ].map((step, index) => (
                   <li key={step} className="flex items-start gap-4">
                     <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-[#26C77D]/15 font-mono text-sm font-semibold text-[#26C77D]">
