@@ -4,7 +4,8 @@ import { CtaLink } from "./CtaLink";
 import { WaveBands } from "./WaveBands";
 import { useLanguage } from "@/lib/i18n";
 
-export function FinalCta() {\n  const { tr } = useLanguage();
+export function FinalCta() {
+  const { tr } = useLanguage();
   return (
     <section className="relative isolate overflow-hidden border-t border-border px-5 py-28 text-center md:py-36">
       <WaveBands />
@@ -22,7 +23,8 @@ export function FinalCta() {\n  const { tr } = useLanguage();
   );
 }
 
-export function SiteFooter() {\n  const { tr } = useLanguage();
+export function SiteFooter() {
+  const { tr } = useLanguage();
   const linkClass = "text-sm text-muted-foreground transition-colors hover:text-foreground";
 
   return (
