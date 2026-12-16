@@ -9,7 +9,7 @@ const monthsFree = 12 - annualBilledMonths;
 const options = ["Mensal", "Anual", "Avulso"] as const;
 
 export function Pricing() {
-  const { tr } = useLanguage();
+  const { tr, language } = useLanguage();
   const [selected, setSelected] = useState<(typeof options)[number]>("Anual");
   const plan = plans.find((item) => item.name === selected);
   if (!plan) throw new Error("Plano não encontrado em src/config/site.ts");
@@ -62,7 +62,7 @@ export function Pricing() {
           </div>
 
           <p className="mt-8 font-display text-6xl font-bold tracking-tight">{plan.price}</p>
-          {tr("language") === "en" && <p className="mt-1 text-xs text-muted-foreground">Prices shown in Brazilian reais (BRL).</p>}
+          {language === "en" && <p className="mt-1 text-xs text-muted-foreground">Prices shown in Brazilian reais (BRL).</p>}
           <p className="mt-2 text-muted-foreground">
             {selected === "Anual" && `${tr(plan.period)}, ${tr("cobrado uma vez por ano.")}`}
             {selected === "Mensal" && `${tr(plan.period)}, ${tr("cobrado todo mês.")}` }
