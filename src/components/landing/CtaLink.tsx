@@ -23,7 +23,7 @@ export function CtaLink({ href, children, variant = "primary", size = "md", clas
   const { language } = useLanguage();
   return (
     <a
-      onClick={() => { if (href.includes("buy.stripe.com")) sessionStorage.setItem("tuco-checkout-language", language); }}
+      onClick={() => { if (href.includes("buy.stripe.com")) { try { sessionStorage.setItem("tuco-checkout-language", language); } catch { /* Checkout should still open if storage is unavailable. */ } } }}
       {...linkProps(href)}
       {...(href.includes("buy.stripe.com") ? { target: "_self", rel: undefined } : {})}
       className={cn(
