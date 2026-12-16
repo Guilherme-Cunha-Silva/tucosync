@@ -18,7 +18,7 @@ const benefits = [
   },
   {
     title: "Apple ProRes Proxy",
-    text: "{tr("Um formato intraframe pensado para um fluxo de edição mais responsivo.")}",
+    text: "Um formato intraframe pensado para um fluxo de edição mais responsivo.",
   },
   {
     title: "Fila de proxies com progresso",
@@ -38,7 +38,7 @@ const benefits = [
   },
   {
     title: "Teste antes de assinar",
-    text: `Use o aplicativo gratuitamente por ${site.trialDays} dias antes de escolher um plano.`,
+    text: "Use o aplicativo gratuitamente por {days} dias antes de escolher um plano.",
   },
 ];
 
