@@ -25,6 +25,7 @@ export function CtaLink({ href, children, variant = "primary", size = "md", clas
     <a
       onClick={() => { if (href.includes("buy.stripe.com")) sessionStorage.setItem("tuco-checkout-language", language); }}
       {...linkProps(href)}
+      {href.includes("buy.stripe.com") ? { target: "_self", rel: undefined } : {}}
       className={cn(
         "inline-flex items-center justify-center gap-2 rounded-full font-medium transition-all duration-200 hover:-translate-y-0.5 focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-hidden",
         size === "lg" ? "h-13 px-7 text-base" : "h-10 px-5 text-sm",
