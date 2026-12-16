@@ -7,7 +7,8 @@ import {
 import { faqs } from "@/config/site";
 import { useLanguage } from "@/lib/i18n";
 
-export function Faq() {\n  const { tr } = useLanguage();
+export function Faq() {
+  const { tr } = useLanguage();
   return (
     <section id="faq" className="border-t border-border px-5 py-24 md:py-32">
       <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-20">
@@ -20,7 +21,7 @@ export function Faq() {\n  const { tr } = useLanguage();
 
         <Accordion type="single" collapsible className="reveal border-t border-border">
           {faqs.map((faq) => (
-            <AccordionItem key={tr(faq.question)} value={faq.question}>
+            <AccordionItem key={tr(faq.question)} value={tr(faq.question)}>
               <AccordionTrigger className="py-6 text-left font-display text-lg font-semibold hover:no-underline md:text-xl">
                 {faq.question}
               </AccordionTrigger>
