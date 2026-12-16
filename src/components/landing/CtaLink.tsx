@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { linkProps } from "@/config/site";
+import { useLanguage } from "@/lib/i18n";
 
 const styles = {
   primary:
