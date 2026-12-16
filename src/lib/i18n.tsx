@@ -115,7 +115,12 @@ const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguage] = useState<Language>("pt");
-  useEffect(() => { document.documentElement.lang = language === "en" ? "en" : "pt-BR"; }, [language]);
+  useEffect(() => {
+    document.documentElement.lang = language === "en" ? "en" : "pt-BR";
+    document.title = language === "en" ? "Tuco Sync — Multicam Audio & Video Sync for Mac" : "Tuco Sync — Sincronizar áudio e vídeo multicâmera no Mac";
+    const description = document.querySelector('meta[name="description"]');
+    if (description) description.setAttribute("content", language === "en" ? "Automatically sync cameras and audio recorders on Mac. Generate H.264 or ProRes Proxy files for Premiere Pro, DaVinci Resolve, and Final Cut." : "Sincronize câmeras e gravadores de áudio no Mac e gere proxies H.264 ou ProRes Proxy para Premiere Pro, DaVinci Resolve e Final Cut.");
+  }, [language]);
   const value = useMemo(() => ({
     language,
     setLanguage,
