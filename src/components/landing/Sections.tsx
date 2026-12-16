@@ -104,7 +104,7 @@ export function ProxyGeneration() {
               <div>
                 <h3 className="font-semibold">{tr("Apple ProRes Proxy")}</h3>
                 <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                  Um formato intraframe pensado para um fluxo de edição mais responsivo.
+                  {tr("Um formato intraframe pensado para um fluxo de edição mais responsivo.")}
                 </p>
               </div>
             </div>
