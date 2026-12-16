@@ -50,7 +50,7 @@ export function Pricing() {
                       : "text-muted-foreground hover:text-foreground",
                   )}
                 >
-                  {label}
+                  {tr(label)}
                 </button>
               ))}
             </div>
@@ -62,6 +62,7 @@ export function Pricing() {
           </div>
 
           <p className="mt-8 font-display text-6xl font-bold tracking-tight">{plan.price}</p>
+          {tr("language") === "en" && <p className="mt-1 text-xs text-muted-foreground">Prices shown in Brazilian reais (BRL).</p>}
           <p className="mt-2 text-muted-foreground">
             {selected === "Anual" && `${tr(plan.period)}, ${tr("cobrado uma vez por ano.")}`}
             {selected === "Mensal" && `${tr(plan.period)}, ${tr("cobrado todo mês.")}` }
@@ -73,7 +74,7 @@ export function Pricing() {
             {planIncludes.map((feature) => (
               <li key={feature} className="flex items-start gap-3 text-[0.95rem]">
                 <Check className="mt-0.5 size-4 shrink-0 text-primary-glow" />
-                {feature}
+                {tr(feature)}
               </li>
             ))}
           </ul>
