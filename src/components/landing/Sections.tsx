@@ -1,6 +1,7 @@
 import { Check, Download, Settings2, ShieldAlert, Monitor, ArrowDown } from "lucide-react";
 import proxyQueueAsset from "@/assets/tuco-sync-fila-proxies.webp.asset.json";
 import { site } from "@/config/site";
+import { useLanguage } from "@/lib/i18n";
 
 const benefits = [
   {
@@ -41,12 +42,12 @@ const benefits = [
   },
 ];
 
-export function Benefits() {
+export function Benefits() {\n  const { tr } = useLanguage();
   return (
     <section id="recursos" className="border-t border-border px-5 py-24 md:py-32">
       <div className="mx-auto max-w-6xl">
         <div className="reveal max-w-3xl">
-          <p className="eyebrow">Recursos</p>
+          <p className="eyebrow">{tr("Recursos")}</p>
           <h2 className="mt-4 font-display text-4xl leading-tight font-bold tracking-tight text-balance md:text-5xl">
             Sincronização multicâmera para sua pós-produção.
           </h2>
@@ -61,7 +62,7 @@ export function Benefits() {
               <h3 className="mt-4 font-display text-xl leading-snug font-semibold text-balance">
                 {title}
               </h3>
-              <p className="mt-3 text-[0.95rem] leading-relaxed text-muted-foreground">{text}</p>
+              <p className="mt-3 text-[0.95rem] leading-relaxed text-muted-foreground">{tr(text).replace("{days}", String(site.trialDays))}</p>
             </article>
           ))}
         </div>
@@ -70,12 +71,12 @@ export function Benefits() {
   );
 }
 
-export function ProxyGeneration() {
+export function ProxyGeneration() {\n  const { tr } = useLanguage();
   return (
     <section id="proxies" className="overflow-x-clip border-t border-border bg-surface px-5 py-24 md:py-32">
       <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20">
         <div className="reveal">
-          <p className="eyebrow">Geração de proxies</p>
+          <p className="eyebrow">{tr("Geração de proxies")}</p>
           <h2 className="mt-4 font-display text-4xl leading-tight font-bold tracking-tight text-balance md:text-5xl">
             Gere proxies em H.264 e Apple ProRes Proxy.
           </h2>
@@ -89,7 +90,7 @@ export function ProxyGeneration() {
                 <Check className="size-3.5" />
               </span>
               <div>
-                <h3 className="font-semibold">H.264</h3>
+                <h3 className="font-semibold">{tr("H.264")}</h3>
                 <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                   Uma opção prática para gerar arquivos proxy leves e economizar espaço.
                 </p>
@@ -100,7 +101,7 @@ export function ProxyGeneration() {
                 <Check className="size-3.5" />
               </span>
               <div>
-                <h3 className="font-semibold">Apple ProRes Proxy</h3>
+                <h3 className="font-semibold">{tr("Apple ProRes Proxy")}</h3>
                 <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                   Um formato intraframe pensado para um fluxo de edição mais responsivo.
                 </p>
@@ -116,7 +117,7 @@ export function ProxyGeneration() {
           <div className="relative rounded-2xl border border-border bg-card p-1.5 shadow-(--shadow-glow)">
             <img
               src={proxyQueueAsset.url}
-              alt="Fila de Proxies do Tuco Sync codificando arquivos de câmera em 720p H.264, com o progresso de cada clipe"
+              alt={tr("Fila de Proxies do Tuco Sync codificando arquivos de câmera em 720p H.264, com o progresso de cada clipe")}
               width={1144}
               height={1142}
               loading="lazy"
@@ -147,12 +148,12 @@ const audiences = [
   },
 ];
 
-export function Audience() {
+export function Audience() {\n  const { tr } = useLanguage();
   return (
     <section id="produto" className="border-t border-border bg-surface px-5 py-24 md:py-32">
       <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20">
         <div className="reveal lg:sticky lg:top-28 lg:self-start">
-          <p className="eyebrow">Quem criou</p>
+          <p className="eyebrow">{tr("Quem criou")}</p>
           <h2 className="mt-4 font-display text-4xl leading-tight font-bold tracking-tight text-balance md:text-5xl">
             Criado por um videomaker de casamento.
           </h2>
@@ -170,8 +171,8 @@ export function Audience() {
             <li key={title} className="reveal grid grid-cols-[auto_minmax(0,1fr)] gap-6 py-8">
               <span className="pt-1.5 font-mono text-xs text-primary-glow">0{index + 1}</span>
               <div>
-                <h3 className="font-display text-2xl font-semibold">{title}</h3>
-                <p className="mt-2 leading-relaxed text-muted-foreground">{text}</p>
+                <h3 className="font-display text-2xl font-semibold">{tr(title)}</h3>
+                <p className="mt-2 leading-relaxed text-muted-foreground">{tr(text)}</p>
               </div>
             </li>
           ))}
@@ -181,12 +182,12 @@ export function Audience() {
   );
 }
 
-export function Demo() {
+export function Demo() {\n  const { tr } = useLanguage();
   return (
     <section id="demonstracao" className="border-t border-border px-5 py-24 md:py-32">
       <div className="mx-auto max-w-5xl">
         <div className="reveal text-center">
-          <p className="eyebrow">Demonstração</p>
+          <p className="eyebrow">{tr("Demonstração")}</p>
           <h2 className="mt-4 font-display text-4xl leading-tight font-bold tracking-tight md:text-5xl">
             Veja o Tuco Sync em ação.
           </h2>
@@ -199,7 +200,7 @@ export function Demo() {
           {site.demoVideoEmbedUrl ? (
             <iframe
               src={site.demoVideoEmbedUrl}
-              title="Demonstração do Tuco Sync"
+              title={tr("Demonstração do Tuco Sync")}
               loading="lazy"
               allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen"
               className="size-full"
@@ -207,7 +208,7 @@ export function Demo() {
           ) : (
             <img
               src={site.demoGif.url}
-              alt="Demonstração do Tuco Sync sincronizando quatro câmeras e duas trilhas de áudio na timeline"
+              alt={tr("Demonstração do Tuco Sync sincronizando quatro câmeras e duas trilhas de áudio na timeline")}
               width={site.demoGif.width}
               height={site.demoGif.height}
               loading="lazy"
@@ -220,7 +221,7 @@ export function Demo() {
   );
 }
 
-export function InstallationGuide() {
+export function InstallationGuide() {\n  const { tr } = useLanguage();
   const steps = [
     {
       icon: Download,
@@ -242,7 +243,7 @@ export function InstallationGuide() {
     <section id="instalacao" className="border-t border-border bg-surface px-5 py-24 md:py-32">
       <div className="mx-auto max-w-6xl">
         <div className="reveal max-w-3xl">
-          <p className="eyebrow">Instalação no Mac</p>
+          <p className="eyebrow">{tr("Instalação no Mac")}</p>
           <h2 className="mt-4 font-display text-4xl leading-tight font-bold tracking-tight text-balance md:text-5xl">
             Uma autorização extra na primeira abertura.
           </h2>
@@ -262,15 +263,15 @@ export function InstallationGuide() {
               <span className="inline-flex size-11 items-center justify-center rounded-xl border border-border bg-card text-primary-glow">
                 <Icon className="size-5" />
               </span>
-              <h3 className="mt-6 font-display text-lg font-semibold">{title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{text}</p>
+              <h3 className="mt-6 font-display text-lg font-semibold">{tr(title)}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{tr(text)}</p>
             </article>
           ))}
         </div>
         <div className="reveal mt-8 flex items-start gap-3 rounded-xl border border-amber-500/25 bg-amber-500/5 p-5">
           <ShieldAlert className="mt-0.5 size-5 shrink-0 text-amber-500" />
           <div>
-            <p className="font-semibold">Importante: não desative a segurança do Mac.</p>
+            <p className="font-semibold">{tr("Importante: não desative a segurança do Mac.")}</p>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
               Autorize somente o Tuco Sync e baixe o instalador exclusivamente pelo nosso site ou
               repositório oficial. Se o macOS indicar que o aplicativo contém malware ou foi
