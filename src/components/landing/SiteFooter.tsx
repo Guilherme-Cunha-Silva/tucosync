@@ -2,8 +2,9 @@ import { Download } from "lucide-react";
 import { site } from "@/config/site";
 import { CtaLink } from "./CtaLink";
 import { WaveBands } from "./WaveBands";
+import { useLanguage } from "@/lib/i18n";
 
-export function FinalCta() {
+export function FinalCta() {\n  const { tr } = useLanguage();
   return (
     <section className="relative isolate overflow-hidden border-t border-border px-5 py-28 text-center md:py-36">
       <WaveBands />
@@ -15,13 +16,13 @@ export function FinalCta() {
           <Download className="size-4" />
           Testar grátis
         </CtaLink>
-        <p className="text-sm text-muted-foreground">Baixe agora e use {site.trialDays} dias sem pagar.</p>
+        <p className="text-sm text-muted-foreground">{tr("Baixe agora e use {days} dias sem pagar.").replace("{days}", String(site.trialDays))}</p>
       </div>
     </section>
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter() {\n  const { tr } = useLanguage();
   const linkClass = "text-sm text-muted-foreground transition-colors hover:text-foreground";
 
   return (
