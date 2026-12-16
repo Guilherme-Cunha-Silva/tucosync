@@ -42,7 +42,8 @@ const benefits = [
   },
 ];
 
-export function Benefits() {\n  const { tr } = useLanguage();
+export function Benefits() {
+  const { tr } = useLanguage();
   return (
     <section id="recursos" className="border-t border-border px-5 py-24 md:py-32">
       <div className="mx-auto max-w-6xl">
@@ -71,7 +72,8 @@ export function Benefits() {\n  const { tr } = useLanguage();
   );
 }
 
-export function ProxyGeneration() {\n  const { tr } = useLanguage();
+export function ProxyGeneration() {
+  const { tr } = useLanguage();
   return (
     <section id="proxies" className="overflow-x-clip border-t border-border bg-surface px-5 py-24 md:py-32">
       <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20">
@@ -148,7 +150,8 @@ const audiences = [
   },
 ];
 
-export function Audience() {\n  const { tr } = useLanguage();
+export function Audience() {
+  const { tr } = useLanguage();
   return (
     <section id="produto" className="border-t border-border bg-surface px-5 py-24 md:py-32">
       <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20">
@@ -182,7 +185,8 @@ export function Audience() {\n  const { tr } = useLanguage();
   );
 }
 
-export function Demo() {\n  const { tr } = useLanguage();
+export function Demo() {
+  const { tr } = useLanguage();
   return (
     <section id="demonstracao" className="border-t border-border px-5 py-24 md:py-32">
       <div className="mx-auto max-w-5xl">
@@ -221,7 +225,8 @@ export function Demo() {\n  const { tr } = useLanguage();
   );
 }
 
-export function InstallationGuide() {\n  const { tr } = useLanguage();
+export function InstallationGuide() {
+  const { tr } = useLanguage();
   const steps = [
     {
       icon: Download,
