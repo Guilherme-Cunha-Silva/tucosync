@@ -18,7 +18,7 @@ const benefits = [
   },
   {
     title: "Apple ProRes Proxy",
-    text: "Um formato intraframe pensado para um fluxo de edição mais responsivo.",
+    text: "{tr("Um formato intraframe pensado para um fluxo de edição mais responsivo.")}",
   },
   {
     title: "Fila de proxies com progresso",
@@ -50,10 +50,10 @@ export function Benefits() {
         <div className="reveal max-w-3xl">
           <p className="eyebrow">{tr("Recursos")}</p>
           <h2 className="mt-4 font-display text-4xl leading-tight font-bold tracking-tight text-balance md:text-5xl">
-            Sincronização multicâmera para sua pós-produção.
+            {tr("Sincronização multicâmera para sua pós-produção.")}
           </h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            Câmeras e gravadores na mesma timeline, com proxies para seguir a edição.
+            {tr("Câmeras e gravadores na mesma timeline, com proxies para seguir a edição.")}
           </p>
         </div>
         <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
@@ -61,7 +61,7 @@ export function Benefits() {
             <article key={title} className="reveal bg-background p-7">
               <span className="font-mono text-xs text-primary-glow">0{index + 1}</span>
               <h3 className="mt-4 font-display text-xl leading-snug font-semibold text-balance">
-                {title}
+                {tr(title)}
               </h3>
               <p className="mt-3 text-[0.95rem] leading-relaxed text-muted-foreground">{tr(text).replace("{days}", String(site.trialDays))}</p>
             </article>
@@ -80,11 +80,10 @@ export function ProxyGeneration() {
         <div className="reveal">
           <p className="eyebrow">{tr("Geração de proxies")}</p>
           <h2 className="mt-4 font-display text-4xl leading-tight font-bold tracking-tight text-balance md:text-5xl">
-            Gere proxies em H.264 e Apple ProRes Proxy.
+            {tr("Gere proxies em H.264 e Apple ProRes Proxy.")}
           </h2>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
-            Além de sincronizar suas câmeras e fontes de áudio, o Tuco Sync também prepara proxies
-            para você trabalhar com mais agilidade na edição, mesmo em projetos multicâmera pesados.
+            {tr("Além de sincronizar suas câmeras e fontes de áudio, o Tuco Sync também prepara proxies para você trabalhar com mais agilidade na edição, mesmo em projetos multicâmera pesados.")}
           </p>
           <div className="mt-8 space-y-4">
             <div className="flex items-start gap-3">
@@ -94,7 +93,7 @@ export function ProxyGeneration() {
               <div>
                 <h3 className="font-semibold">{tr("H.264")}</h3>
                 <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                  Uma opção prática para gerar arquivos proxy leves e economizar espaço.
+                  {tr("Uma opção prática para gerar arquivos proxy leves e economizar espaço.")}
                 </p>
               </div>
             </div>
@@ -111,7 +110,7 @@ export function ProxyGeneration() {
             </div>
           </div>
           <p className="mt-8 border-l-2 border-primary/60 pl-4 text-sm leading-relaxed text-muted-foreground">
-            Sincronize, gere seus proxies e siga para a edição. Tudo em um fluxo de trabalho.
+            {tr("Sincronize, gere seus proxies e siga para a edição. Tudo em um fluxo de trabalho.")}
           </p>
         </div>
         <figure className="reveal relative mx-auto w-full max-w-lg">
@@ -127,7 +126,7 @@ export function ProxyGeneration() {
             />
           </div>
           <figcaption className="eyebrow relative mt-5 text-center">
-            Fila de proxies no aplicativo
+            {tr("Fila de proxies no aplicativo")}
           </figcaption>
         </figure>
       </div>
@@ -158,15 +157,13 @@ export function Audience() {
         <div className="reveal lg:sticky lg:top-28 lg:self-start">
           <p className="eyebrow">{tr("Quem criou")}</p>
           <h2 className="mt-4 font-display text-4xl leading-tight font-bold tracking-tight text-balance md:text-5xl">
-            Criado por um videomaker de casamento.
+            {tr("Criado por um videomaker de casamento.")}
           </h2>
           <p className="mt-5 max-w-md text-lg text-muted-foreground">
-            Sou videomaker de casamento e criei o Tuco Sync para resolver uma etapa que também fazia
-            parte da nossa própria rotina: organizar e sincronizar grandes volumes de áudio e vídeo.
+            {tr("Sou videomaker de casamento e criei o Tuco Sync para resolver uma etapa que também fazia parte da nossa própria rotina: organizar e sincronizar grandes volumes de áudio e vídeo.")}
           </p>
           <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
-            O aplicativo está no início da sua jornada. Estamos usando o Tuco Sync nos nossos
-            próprios trabalhos e evoluindo o produto a partir dessa experiência real.
+            {tr("O aplicativo está no início da sua jornada. Estamos usando o Tuco Sync nos nossos próprios trabalhos e evoluindo o produto a partir dessa experiência real.")}
           </p>
         </div>
         <ul className="divide-y divide-border border-y border-border">
@@ -193,11 +190,10 @@ export function Demo() {
         <div className="reveal text-center">
           <p className="eyebrow">{tr("Demonstração")}</p>
           <h2 className="mt-4 font-display text-4xl leading-tight font-bold tracking-tight md:text-5xl">
-            Veja o Tuco Sync em ação.
+            {tr("Veja o Tuco Sync em ação.")}
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
-            Do material bruto à timeline sincronizada: acompanhe o processo real, sem promessas
-            artificiais de tempo economizado.
+            {tr("Do material bruto à timeline sincronizada: acompanhe o processo real, sem promessas artificiais de tempo economizado.")}
           </p>
         </div>
         <div className="reveal relative isolate mt-12 aspect-video overflow-hidden rounded-2xl border border-border bg-card md:rounded-3xl">
@@ -250,13 +246,10 @@ export function InstallationGuide() {
         <div className="reveal max-w-3xl">
           <p className="eyebrow">{tr("Instalação no Mac")}</p>
           <h2 className="mt-4 font-display text-4xl leading-tight font-bold tracking-tight text-balance md:text-5xl">
-            Uma autorização extra na primeira abertura.
+            {tr("Uma autorização extra na primeira abertura.")}
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-            O Tuco Sync ainda não possui assinatura de desenvolvedor e notarização da Apple. Por
-            isso, o macOS pode exibir um aviso de segurança ao abrir o aplicativo pela primeira vez.
-            Isso não é uma análise ou certificação da Apple: é uma etapa manual de autorização feita
-            por você.
+            {tr("O Tuco Sync ainda não possui assinatura de desenvolvedor e notarização da Apple. Por isso, o macOS pode exibir um aviso de segurança ao abrir o aplicativo pela primeira vez. Isso não é uma análise ou certificação da Apple: é uma etapa manual de autorização feita por você.")}
           </p>
         </div>
         <div className="mt-12 grid gap-4 md:grid-cols-3">
@@ -278,9 +271,7 @@ export function InstallationGuide() {
           <div>
             <p className="font-semibold">{tr("Importante: não desative a segurança do Mac.")}</p>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-              Autorize somente o Tuco Sync e baixe o instalador exclusivamente pelo nosso site ou
-              repositório oficial. Se o macOS indicar que o aplicativo contém malware ou foi
-              danificado, não ignore o alerta: interrompa a instalação e fale com o suporte.
+              {tr("Autorize somente o Tuco Sync e baixe o instalador exclusivamente pelo nosso site ou repositório oficial. Se o macOS indicar que o aplicativo contém malware ou foi danificado, não ignore o alerta: interrompa a instalação e fale com o suporte.")}
             </p>
             <a
               href="https://support.apple.com/pt-br/102445"
@@ -288,7 +279,7 @@ export function InstallationGuide() {
               rel="noopener noreferrer"
               className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-primary-glow hover:underline"
             >
-              Consulte as orientações oficiais da Apple{" "}
+              {tr("Consulte as orientações oficiais da Apple")}{" "}
               <ArrowDown className="size-3 rotate-[-45deg]" />
             </a>
           </div>
