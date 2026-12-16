@@ -48,10 +48,10 @@ export function Benefits() {
         <div className="reveal max-w-3xl">
           <p className="eyebrow">Recursos</p>
           <h2 className="mt-4 font-display text-4xl leading-tight font-bold tracking-tight text-balance md:text-5xl">
-            O que o Tuco Sync faz.
+            Sincronização multicâmera para sua pós-produção.
           </h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            Menos tempo sincronizando. Mais tempo editando.
+            Câmeras e gravadores na mesma timeline, com proxies para seguir a edição.
           </p>
         </div>
         <div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
@@ -72,12 +72,12 @@ export function Benefits() {
 
 export function ProxyGeneration() {
   return (
-    <section id="proxies" className="border-t border-border bg-surface px-5 py-24 md:py-32">
+    <section id="proxies" className="overflow-x-clip border-t border-border bg-surface px-5 py-24 md:py-32">
       <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20">
         <div className="reveal">
           <p className="eyebrow">Geração de proxies</p>
           <h2 className="mt-4 font-display text-4xl leading-tight font-bold tracking-tight text-balance md:text-5xl">
-            Arquivos mais leves. Uma edição mais fluida.
+            Gere proxies em H.264 e Apple ProRes Proxy.
           </h2>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
             Além de sincronizar suas câmeras e fontes de áudio, o Tuco Sync também prepara proxies

@@ -11,13 +11,10 @@ import {
 } from "@/components/landing/Sections";
 import { FinalCta, SiteFooter } from "@/components/landing/SiteFooter";
 import { SiteHeader } from "@/components/landing/SiteHeader";
+import { site } from "@/config/site";
 
-const title =
-  "Tuco Sync — Sincronização multicâmera e proxies para Premiere Pro, DaVinci Resolve e Final Cut";
-const description =
-  "Sincronize áudio e vídeo de projetos multicâmera e gere proxies H.264 e ProRes Proxy para edição no Premiere Pro, DaVinci Resolve e Final Cut. Criado por um videomaker de casamento. 30 dias grátis no macOS.";
-const keywords =
-  "sincronização multicâmera, sincronizar áudio e vídeo, sincronizar câmeras e gravadores, proxy ProRes Premiere, proxy H.264, DaVinci Resolve, Adobe Premiere Pro, Final Cut, Tuco Sync";
+const { title, description } = site.home;
+const pageUrl = "https://tucosync.lovable.app/";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -25,12 +22,15 @@ export const Route = createFileRoute("/")({
     meta: [
       { title },
       { name: "description", content: description },
-      { name: "keywords", content: keywords },
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: pageUrl },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: description },
     ],
+    links: [{ rel: "canonical", href: pageUrl }],
   }),
   component: Index,
 });

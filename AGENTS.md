@@ -38,3 +38,4 @@ use the editor.
 - The purchase confirmation page is `src/routes/obrigado.tsx`; fetching and retrying the license key, plan names and expiry formatting live in `src/lib/license.ts`. Why: the retry rule is tested without rendering the page.
 - The `success` (emerald) token is only for success confirmations; violet stays the single accent everywhere else. Why: owner's choice for the purchase page.
 - Sitemap URLs are derived from explicit `staticData.sitemap` decisions through `src/lib/sitemap.ts`; purchase confirmation is excluded. Why: new routes must declare discoverability without exposing checkout pages.
+- Homepage search metadata and introductory copy live in `site.home`; the homepage alone sets its self-referencing canonical and og:url. Why: search descriptions stay aligned with the visible product without leaking the homepage URL to other pages.

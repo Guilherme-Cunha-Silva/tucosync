@@ -7,6 +7,15 @@ import demoGifAsset from "@/assets/tuco-sync-demo.gif.asset.json";
 
 export const site = {
   name: "Tuco Sync",
+  home: {
+    title: "Tuco Sync — Sincronizar áudio e vídeo multicâmera no Mac",
+    description:
+      "Sincronize câmeras e gravadores de áudio no Mac e gere proxies H.264 ou ProRes Proxy para Premiere Pro, DaVinci Resolve e Final Cut.",
+    heading: "Sincronize áudio e vídeo.",
+    headingAccent: "Prepare sua edição multicâmera.",
+    introduction:
+      "Alinhe o material de várias câmeras e gravadores de áudio automaticamente. Gere proxies em H.264 ou Apple ProRes Proxy e prepare seus projetos para edição no Premiere Pro, DaVinci Resolve ou Final Cut.",
+  },
   /** Download público do instalador para macOS. Atualize este link a cada nova versão. */
   downloadUrl:
     "https://github.com/Guilherme-Cunha-Silva/tucosync/releases/latest/download/Tuco.Sync.dmg",
@@ -83,6 +92,11 @@ export const plans: Plan[] = [
 ];
 
 export const faqs = [
+  {
+    question: "Posso sincronizar várias câmeras e gravadores de áudio?",
+    answer:
+      "Sim. O Tuco Sync sincroniza áudio e vídeo automaticamente e organiza câmeras e gravadores na mesma timeline. É uma ferramenta para preparar projetos multicâmera de casamentos, eventos, shows e entrevistas antes da edição.",
+  },
   {
     question: "Com quais editores posso trabalhar?",
     answer:
