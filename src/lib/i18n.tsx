@@ -1,4 +1,4 @@
-import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 
 export type Language = "pt" | "en";
 
@@ -68,6 +68,34 @@ const translations: Record<string, string> = {
   "Seu pagamento está sendo processado.":"Your payment is being processed.",
   "Assim que for confirmado, a chave de licença será enviada para o seu e-mail cadastrado. Caso não encontre, confira sua pasta de Spam ou Lixo Eletrônico.":"Once confirmed, your license key will be sent to your registered email address. If you can't find it, check your Spam or Junk folder.",
   "Tentar novamente":"Try again","Sem expiração":"No expiration",
+
+  "Editores compatíveis":"Supported editors","Tela do Tuco Sync com quatro câmeras e duas trilhas de áudio sincronizadas na timeline":"Tuco Sync interface with four cameras and two synced audio tracks on the timeline",
+  "Sincronização multicâmera para sua pós-produção.":"Multicam synchronization for your post-production.","Câmeras e gravadores na mesma timeline, com proxies para seguir a edição.":"Cameras and recorders on the same timeline, with proxies ready for editing.",
+  "Gere proxies em H.264 e Apple ProRes Proxy.":"Generate H.264 and Apple ProRes Proxy files.","Além de sincronizar suas câmeras e fontes de áudio, o Tuco Sync também prepara proxies\n            para você trabalhar com mais agilidade na edição, mesmo em projetos multicâmera pesados.":"Along with syncing your cameras and audio sources, Tuco Sync also generates proxies so you can edit more efficiently, even on demanding multicam projects.",
+  "H.264":"H.264","Uma opção prática para gerar arquivos proxy leves e economizar espaço.":"A practical option for creating lightweight proxy files and saving storage space.",
+  "Fila de proxies no aplicativo":"In-app proxy queue","Criado por um videomaker de casamento.":"Created by a wedding filmmaker.",
+  "Veja o Tuco Sync em ação.":"See Tuco Sync in action.","Do material bruto à timeline sincronizada: acompanhe o processo real, sem promessas\n            artificiais de tempo economizado.":"From raw footage to a synced timeline: see the real workflow, without inflated time-saving claims.",
+  "Uma autorização extra na primeira abertura.":"One extra approval the first time you open the app.",
+  "Faça o download do instalador do Tuco Sync pelo botão desta página e abra o arquivo .dmg.":"Download the Tuco Sync installer using the button on this page, then open the .dmg file.",
+  "Arraste o Tuco Sync para a pasta Aplicativos. Depois, tente abrir o aplicativo uma primeira vez.":"Drag Tuco Sync into your Applications folder. Then try opening the app once.",
+  "Se o macOS informar que não foi possível verificar o desenvolvedor, abra Ajustes do Sistema → Privacidade e Segurança e selecione Abrir Mesmo Assim para o Tuco Sync. Confirme em Abrir.":"If macOS says the developer cannot be verified, open System Settings → Privacy & Security and select Open Anyway for Tuco Sync. Confirm by clicking Open.",
+  "Autorize somente o Tuco Sync e baixe o instalador exclusivamente pelo nosso site ou\n              repositório oficial. Se o macOS indicar que o aplicativo contém malware ou foi\n              danificado, não ignore o alerta: interrompa a instalação e fale com o suporte.":"Approve Tuco Sync only, and download the installer exclusively from our website or official repository. If macOS says the app contains malware or is damaged, do not ignore the warning: stop the installation and contact support.",
+  "Assine do jeito que for melhor para você.":"Choose the plan that works best for you.",
+  "Comece com {days} dias gratuitos. Depois, escolha seu plano e pague com segurança pelo site.":"Start with a {days}-day free trial. Then choose your plan and pay securely on our website.",
+  "cobrado uma vez por ano.":"billed once a year.","cobrado todo mês.":"billed monthly.",
+  "Pronto para sincronizar sua próxima produção?":"Ready to sync your next production?","Baixe agora e use {days} dias sem pagar.":"Download now and use it free for {days} days.",
+  "Sincronização automática de áudio e vídeo":"Automatic audio and video synchronization","Multicâmera e gravadores de áudio na mesma timeline":"Multiple cameras and audio recorders on one timeline","Proxies em H.264 e Apple ProRes Proxy":"H.264 and Apple ProRes Proxy files",
+  "Posso sincronizar várias câmeras e gravadores de áudio?":"Can I sync multiple cameras and audio recorders?","Sim. O Tuco Sync sincroniza áudio e vídeo automaticamente e organiza câmeras e gravadores na mesma timeline. É uma ferramenta para preparar projetos multicâmera de casamentos, eventos, shows e entrevistas antes da edição.":"Yes. Tuco Sync automatically syncs audio and video and organizes cameras and recorders on the same timeline. It prepares multicam projects for weddings, events, concerts, and interviews before editing.",
+  "Com quais editores posso trabalhar?":"Which editing apps does it work with?","O Tuco Sync foi desenvolvido para preparar projetos que seguem para edição no Adobe Premiere Pro, no DaVinci Resolve e no Final Cut. Ele organiza a sincronização e a geração de proxies para dar continuidade ao seu fluxo de pós-produção.":"Tuco Sync prepares projects for editing in Adobe Premiere Pro, DaVinci Resolve, and Final Cut. It organizes synchronization and proxy generation so you can continue your post-production workflow.",
+  "Quais formatos de proxy estão disponíveis?":"Which proxy formats are available?","Você pode gerar proxies em H.264 ou Apple ProRes Proxy. São opções para preparar versões mais leves dos arquivos e adaptar o fluxo de trabalho às necessidades de cada projeto.":"You can generate proxies in H.264 or Apple ProRes Proxy. These formats create lighter versions of your media and let you adapt the workflow to each project's needs.",
+  "Os proxies substituem os arquivos originais?":"Do proxies replace the original files?","Não. Os proxies são versões de trabalho para facilitar a edição. Os arquivos originais continuam sendo a mídia de origem do projeto.":"No. Proxies are working copies that make editing easier. Your original files remain the source media for the project.",
+  "Quais sistemas operacionais são compatíveis?":"Which operating systems are supported?","No momento, o Tuco Sync está disponível para macOS em Macs com Apple Silicon (linha M, como M1, M2, M3 e M4). A versão para Windows está em desenvolvimento.":"Tuco Sync is currently available for macOS on Apple Silicon Macs (M-series, including M1, M2, M3, and M4). The Windows version is in development.",
+  "Por que o Mac pode mostrar um aviso ao instalar?":"Why might my Mac show a warning during installation?","O aplicativo ainda não possui assinatura e notarização da Apple. Por isso, o macOS pode exibir um aviso na primeira abertura. Na seção Instalação no Mac, explicamos como autorizar somente o Tuco Sync em Privacidade e Segurança, sem desativar a proteção geral do sistema.":"The app is not yet signed and notarized by Apple, so macOS may show a warning the first time it opens. In the Mac installation section, we explain how to approve Tuco Sync in Privacy & Security without disabling your system's overall protection.",
+  "Posso testar antes de assinar?":"Can I try it before subscribing?","Sim. Você pode testar o Tuco Sync gratuitamente por {days} dias antes de assinar.":"Yes. You can try Tuco Sync free for {days} days before subscribing.",
+  "Como funciona a licença?":"How does the license work?","Depois dos {days} dias gratuitos, você escolhe um plano no site: mensal por {monthly} ao mês, anual por {annual} ao ano (12 meses pelo valor de 11) ou avulso por {single} em pagamento único. Após a compra, sua chave de licença aparece na página de confirmação e também é enviada para o seu e-mail.":"After your {days}-day free trial, choose a plan on our website: monthly for {monthly}, annual for {annual} (12 months for the price of 11), or a one-time purchase for {single}. After purchase, your license key appears on the confirmation page and is also sent to your email.",
+  "Como obter suporte?":"How can I get support?","Fale com a nossa equipe pelo e-mail {email}.":"Contact our team at {email}.",
+  "Obrigado pela sua compra!":"Thank you for your purchase!","Caso não encontre na caixa de entrada, confira sua pasta de Spam ou Lixo\n                  Eletrônico.":"If you can't find it in your inbox, check your Spam or Junk folder.",
+  "Assim que for confirmado, a chave de licença será enviada para o seu e-mail\n              cadastrado. Caso não encontre, confira sua pasta de Spam ou Lixo Eletrônico.":"Once confirmed, your license key will be sent to your registered email address. If you can't find it, check your Spam or Junk folder.",
 };
 
 type LanguageContextValue = { language: Language; setLanguage: (language: Language) => void; tr: (text: string) => string };
@@ -75,6 +103,7 @@ const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguage] = useState<Language>("pt");
+  useEffect(() => { document.documentElement.lang = language === "en" ? "en" : "pt-BR"; }, [language]);
   const value = useMemo(() => ({
     language,
     setLanguage,
