@@ -9,7 +9,7 @@ const monthsFree = 12 - annualBilledMonths;
 const options = ["Mensal", "Anual", "Avulso"] as const;
 
 export function Pricing() {
-  const { tr, language } = useLanguage();
+  const { tr } = useLanguage();
   const [selected, setSelected] = useState<(typeof options)[number]>("Anual");
   const plan = plans.find((item) => item.name === selected);
   if (!plan) throw new Error("Plano não encontrado em src/config/site.ts");
@@ -23,8 +23,7 @@ export function Pricing() {
             {tr("Assine do jeito que for melhor para você.")}
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-lg text-muted-foreground">
-            Comece com {site.trialDays} dias gratuitos. Depois, escolha seu plano e pague com
-            segurança pelo site.
+            {tr("Comece com {days} dias gratuitos. Depois, escolha seu plano e pague com segurança pelo site.").replace("{days}", String(site.trialDays))}
           </p>
         </div>
 
