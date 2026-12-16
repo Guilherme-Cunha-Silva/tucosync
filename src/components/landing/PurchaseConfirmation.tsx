@@ -100,7 +100,7 @@ export function PurchaseConfirmation({ sessionId }: { sessionId: string | undefi
             <span className="text-[#9478FF]">TUCO</span> Sync
           </span>
         </a>
-        <span className="text-xs font-semibold tracking-wide text-white/60">{language === "en" ? "ENGLISH" : "PORTUGUÊS"}</span>
+        <div className="inline-flex rounded-full border border-white/15 bg-white/[0.04] p-1" role="group" aria-label="Language"><button type="button" onClick={() => setLanguage("pt")} aria-pressed={language === "pt"} className={`rounded-full px-2.5 py-1 text-xs font-semibold ${language === "pt" ? "bg-[#704CFA] text-white" : "text-white/60"}`}>PT</button><button type="button" onClick={() => setLanguage("en")} aria-pressed={language === "en"} className={`rounded-full px-2.5 py-1 text-xs font-semibold ${language === "en" ? "bg-[#704CFA] text-white" : "text-white/60"}`}>EN</button></div>
       </header>
 
       <main className="relative mx-auto max-w-2xl px-5 pb-20 pt-6 md:pt-12">
