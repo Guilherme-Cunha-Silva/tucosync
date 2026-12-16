@@ -23,7 +23,7 @@ export function Faq() {
           {faqs.map((faq) => (
             <AccordionItem key={tr(faq.question)} value={tr(faq.question)}>
               <AccordionTrigger className="py-6 text-left font-display text-lg font-semibold hover:no-underline md:text-xl">
-                {faq.question}
+                {tr(faq.question)}
               </AccordionTrigger>
               <AccordionContent className="pb-6 text-base leading-relaxed text-muted-foreground">
                 {tr(faq.answer)}
